@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sustainability Jobs – DC area and remote</title>
+<meta name="description" content="Sustainability, ESG and climate jobs in the DC area or remote in the US.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <div class="bar-top">
+    <h1>Sustainability jobs</h1>
+    <p id="count" aria-live="polite">Loading…</p>
+  </div>
+  <div id="chips" class="chips" role="group" aria-label="Filters"></div>
+</header>
+<main class="layout">
+  <section id="list-pane" aria-label="Job list">
+    <div id="list" role="listbox" tabindex="0" aria-label="Jobs. Use up and down arrows to move, Enter to apply."></div>
+    <div id="sentinel" aria-hidden="true"></div>
+    <p id="status" class="status"></p>
+  </section>
+  <section id="detail" aria-label="Job details"></section>
+</main>
+<noscript><p class="status">This page needs JavaScript to show the job list.</p></noscript>
+<script src="app.js" defer></script>
+</body>
+</html>

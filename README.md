@@ -1,0 +1,72 @@
+# Sustainability Jobs
+
+A free, one-page job board for one person: sustainability, ESG, climate/carbon and
+sustainability-focused supply chain jobs in the DC area or remote in the US. She finds a job
+here and applies by hand on the company's own page. The site never applies for her.
+
+No server, no database, no AI calls, no cost. Once a day a GitHub Action pulls public job
+feeds, scores them with plain rules, writes `jobs.json`, and publishes the site on GitHub Pages.
+
+## One-time setup (Josh)
+1. **Settings → Pages → Source: GitHub Actions.**
+2. **Settings → Secrets and variables → Actions:** add `USAJOBS_EMAIL` (the email registered with
+   USAJobs) and `USAJOBS_API_KEY`. Without them the federal source is skipped and the run log says so.
+3. **Actions → Daily jobs update → Run workflow** for the first build. The site is then at
+   `https://josh-er.github.io/sustainability-jobs/`.
+
+## Where jobs come from
+- Public job-board feeds from Greenhouse, Lever and Ashby (no scraping).
+- The USAJobs API, once a day.
+- `companies.yml`: employers you add by hand.
+- `boards.json`: boards found automatically. Every Sunday the **Weekly board discovery** workflow
+  crawls community-maintained lists of public board names, keeps boards that have at least one
+  matching job, and commits the result. You never edit this file.
+
+Not used: LinkedIn, Indeed, Workday (they forbid automated access or have no public feed).
+
+## Add a company
+Open `companies.yml` and add one line under the right system. The slug is the last part of the
+company's careers-page address:
+
+| Careers page looks like | Put under |
+|---|---|
+| `boards.greenhouse.io/acme` or `job-boards.greenhouse.io/acme` | `greenhouse` → `slug: acme` |
+| `jobs.lever.co/acme` | `lever` |
+| `jobs.ashbyhq.com/acme` | `ashby` |
+
+```yaml
+greenhouse:
+  - {slug: acme, name: Acme Corp}
+```
+Commit it; the next daily run picks it up. Companies on other systems (Workday, iCIMs, their
+own site) cannot be added.
+
+## Edit keywords and rules
+Everything is in `keywords.yml`, with comments: title terms, description terms, supply-chain
+phrases, levels to drop (director, VP, senior...), max years of experience, false-match
+exclusions, licenses, boilerplate phrases and the DC commute-zone patterns. No code changes needed.
+Use `?debug=1` on the site (e.g. `.../sustainability-jobs/?debug=1`) to see each job's score breakdown.
+
+To try a change before committing:
+```
+pip install -r requirements.txt
+python scripts/run.py        # writes site/jobs.json, prints what was dropped and why
+cd site && python -m http.server   # open http://localhost:8000
+```
+
+## When a daily run fails
+GitHub emails you. Open the link → click the failed step **Pull, score, write site/jobs.json** and
+read the red `Error:` line. The run **fails on purpose** when:
+- `N of M boards errored (>30%)`: a job-board system is down or blocking. Wait a day and re-run;
+  look at the `board error:` lines above for the cause.
+- `source X returned zero jobs`: that system's feed changed or is down.
+- `usajobs failed` / `usajobs returned zero jobs`: check both secrets. The log prints the raw field
+  names USAJobs returned (`usajobs: raw fields:`) so you can spot a format change.
+- `no jobs survived filtering`: the rules are too tight or a feed broke.
+
+A failed run leaves yesterday's site online. Re-run from **Actions → Daily jobs update → Run workflow**.
+The log also lists how many jobs each rule dropped (`dropped: {...}`), which helps when tuning.
+
+## Files
+`scripts/fetch.py` pulls feeds · `scripts/score.py` rules · `scripts/run.py` daily build ·
+`scripts/discover.py` weekly discovery · `site/` the page (`index.html`, `style.css`, `app.js`).
