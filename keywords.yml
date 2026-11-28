@@ -1,0 +1,171 @@
+# All tuning lives here. Terms are matched as whole words, case-insensitive,
+# except ALL-CAPS terms (ESG, CSR, GHG...) which are matched case-sensitively.
+# Spaces in a term match a space or hyphen. A trailing "s" is tolerated.
+
+# Title match counts most. Each distinct hit = 10 points (max 20).
+title_strong:
+  - sustainability
+  - sustainable
+  - ESG
+  - climate
+  - carbon
+  - decarbonization
+  - environmental
+  - conservation
+  - renewable
+  - energy efficiency
+  - circular economy
+  - CSR
+  - corporate social responsibility
+  - responsible sourcing
+  - net zero
+  - emissions
+  - clean energy
+  - GHG
+
+# Counted in the description (boilerplate removed). 1 point each, max 5.
+# A job with no title match needs this many DISTINCT terms, AND a level word in the title.
+description_strong:
+  - sustainability
+  - ESG
+  - climate change
+  - carbon footprint
+  - carbon accounting
+  - greenhouse gas
+  - GHG
+  - scope 1
+  - scope 2
+  - scope 3
+  - decarbonization
+  - net zero
+  - renewable energy
+  - energy efficiency
+  - circular economy
+  - CSR
+  - responsible sourcing
+  - life cycle assessment
+  - CDP
+  - GRI
+  - SASB
+  - TCFD
+  - CSRD
+  - science based targets
+  - conservation
+  - environmental impact
+description_min_terms: 3            # when boilerplate could not be detected
+description_min_terms_stripped: 2   # when boilerplate was found and removed
+
+# Supply chain roles pass only with a strong title term, or 2+ of these phrases.
+supply_chain_title:
+  - supply chain
+  - procurement
+  - sourcing
+  - logistics
+  - purchasing
+  - supplier
+supply_chain_phrases:
+  - scope 3
+  - supplier ESG
+  - supplier sustainability
+  - responsible sourcing
+  - sustainable sourcing
+  - sustainable procurement
+  - supplier code of conduct
+  - human rights due diligence
+  - forced labor
+  - conflict minerals
+  - deforestation
+  - carbon footprint
+  - supplier engagement
+  - life cycle assessment
+  - ethical sourcing
+
+# Level. Titles with these words are dropped.
+drop_title:
+  - director
+  - VP
+  - vice president
+  - head of
+  - principal
+  - chief
+  - president
+# Level words that qualify a description-only match (and add 2 points).
+level_keep:
+  - analyst
+  - associate
+  - coordinator
+  - specialist
+  - assistant
+  - fellow
+  - fellowship
+  - intern
+  - internship
+
+# Hide the job if the text says N+ years of experience and N is above this.
+max_years: 5
+
+# False matches: dropped if the TITLE contains one of these.
+exclude_title:
+  - janitor
+  - janitorial
+  - custodian
+  - custodial
+  - housekeeper
+  - housekeeping
+  - environmental services
+  - software engineer
+  - developer
+  - account executive
+  - sales
+  - recruiter
+  - customer service
+  - roadside
+  - attendant
+# ...or if the description has one of these (janitorial "environmental services").
+exclude_description:
+  - janitorial
+  - custodial services
+  - housekeeping
+
+# Licenses she lacks. Ignored when the text says preferred / a plus.
+license_required:
+  - professional engineer
+  - PE license
+  - P.E. license
+  - CPA
+  - certified public accountant
+  - licensed geologist
+
+# Boilerplate: paragraphs containing these are ignored when scoring.
+boilerplate_phrases:
+  - equal opportunity
+  - equal employment
+  - affirmative action
+  - reasonable accommodation
+  - veteran status
+  - sexual orientation
+  - we offer
+  - benefits include
+  - 401(k)
+  - paid time off
+  - about us
+  - about the company
+  - who we are
+  - our mission is
+
+# Commute zone (regular expressions, lowercase). Baltimore is NOT in the zone.
+zone:
+  - '\bdc\b'
+  - '\bd\.c\.'
+  - 'district of columbia'
+  - 'washington,? (dc|d\.c\.)'
+  - 'arlington,? (va|virginia)'
+  - 'alexandria,? (va|virginia)'
+  - 'fairfax'
+  - 'falls church'
+  - 'loudoun'
+  - 'leesburg|ashburn|herndon|reston|mclean|tysons|vienna,? (va|virginia)|chantilly|springfield,? (va|virginia)|annandale|sterling,? (va|virginia)'
+  - 'prince william|manassas|woodbridge,? (va|virginia)'
+  - 'northern virginia|\bnova\b|\bdmv\b|national capital'
+  - 'montgomery county,? (md|maryland)?|bethesda|rockville|silver spring|gaithersburg|germantown,? (md|maryland)|takoma park|chevy chase|wheaton,? (md|maryland)'
+  - "prince george'?s|college park|greenbelt|hyattsville|bowie|largo,? (md|maryland)|upper marlboro|landover|lanham|beltsville"
