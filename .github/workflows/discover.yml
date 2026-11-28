@@ -1,0 +1,27 @@
+name: Weekly board discovery
+on:
+  schedule:
+    - cron: "43 8 * * 0"    # Sundays, 08:43 UTC
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Retest every candidate board
+        run: python scripts/discover.py
+      - name: Commit boards.json if it changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add boards.json
+          git diff --staged --quiet || (git commit -m "Update discovered boards" && git push)

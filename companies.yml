@@ -1,0 +1,22 @@
+# Seed list of employers. Add a company by adding one line under its job-board system.
+#   slug = the part of the careers-page URL after the host:
+#     boards.greenhouse.io/<slug>   jobs.lever.co/<slug>   jobs.ashbyhq.com/<slug>
+#   name = how it is shown on the site.
+# The weekly discovery run finds many more boards on its own (see boards.json).
+greenhouse:
+  - {slug: rti, name: RTI International}
+  - {slug: greenpeace, name: Greenpeace USA}
+  - {slug: sunnova, name: Sunnova}
+  - {slug: energyhub, name: EnergyHub}
+  - {slug: pivotbio, name: Pivot Bio}
+  - {slug: carbonchain, name: CarbonChain}
+lever:
+  - {slug: arcadia, name: Arcadia}
+  - {slug: sierraclub, name: Sierra Club}
+ashby:
+  - {slug: watershed, name: Watershed}
+  - {slug: sweep, name: Sweep}
+  - {slug: isometric, name: Isometric}
+  - {slug: sylvera, name: Sylvera}
+  - {slug: aurorasolar, name: Aurora Solar}
+  - {slug: generate, name: Generate Capital}
