@@ -20,7 +20,12 @@ feeds, scores them with plain rules, writes `jobs.json`, and publishes the site 
   (0028, 0029, 0401, 0408, 0460, 0457, 1301) for the DC area and remote, plus the general program
   series 0343 and 0301 combined with sustainability, environmental, climate and energy keywords.
   Edit the lists at the top of `scripts/fetch.py` to change them.
-- `companies.yml`: employers you add by hand.
+- `companies.yml`: employers you add by hand, plus a `sitemap:` section for employers with no job-board feed
+  (ICF, The Nature Conservancy, Dewberry, NRDC, Cadmus Group). For those, `scripts/sitemap_jobs.py` reads the
+  employer's public sitemap and the schema.org JobPosting data on each job page: 1 request per second per host,
+  robots.txt honored, a host is stopped at its first HTTP 429, pages cached by URL + lastmod and re-fetched weekly.
+  The first run takes about 20 minutes; later runs fetch only new or changed pages. To add an employer, add one
+  line with its `name`, `sitemap` URL (listed in its robots.txt) and a `job_url` regex that matches job pages only.
 - `boards.json`: boards found automatically. Every Sunday the **Weekly board discovery** workflow
   crawls community-maintained lists of public board names, keeps boards that have at least one
   matching job, and commits the result. You never edit this file.
@@ -52,7 +57,7 @@ attorney, vehicle-inspection roles), licenses, boilerplate phrases and the DC co
 remote jobs stay). No code changes needed.
 Use `?debug=1` on the site (e.g. `.../sustainability-jobs/?debug=1`) to see each job's score breakdown.
 
-Rule tests: `python scripts/test_score.py` (run it after editing `keywords.yml`).
+Rule tests: `python scripts/test_score.py` (run it after editing `keywords.yml`); sitemap source tests: `python scripts/test_sitemap.py`.
 
 To try a change before committing:
 ```
@@ -69,6 +74,8 @@ read the red `Error:` line. The run **fails on purpose** when:
 - `source X returned zero jobs`: that system's feed changed or is down.
 - `usajobs failed` / `usajobs returned zero jobs`: check both secrets. The log prints the raw field
   names USAJobs returned (`usajobs: raw fields:`) so you can spot a format change.
+- `sitemap source: N of M pages errored (>30%)` or `sitemap source X listed zero job URLs`: an employer's site is down
+  or blocking (a 429 stops that host for the run; the log says `sitemap: host stopped`). Re-run later; the cache keeps what was fetched.
 - `no jobs survived filtering`: the rules are too tight or a feed broke.
 
 A failed run leaves yesterday's site online. Re-run from **Actions → Daily jobs update → Run workflow**.

@@ -35,3 +35,13 @@ ashby:
   - {slug: aurorasolar, name: Aurora Solar}
   - {slug: generate, name: Generate Capital}
   - {slug: dandelion, name: Dandelion Energy}
+# Employers with no job-board feed, read from their public sitemap + schema.org JobPosting data
+# (scripts/sitemap_jobs.py). To add one: name, the sitemap URL (see <host>/robots.txt), and
+# job_url = a regex that matches only job-page URLs in that sitemap.
+#   Phenom careers sites: job_url '/job/'      iCIMS careers sites: job_url '/jobs/\d+/'
+sitemap:
+  - {name: ICF, sitemap: "https://careers.icf.com/us/en/sitemap.xml", job_url: '/job/'}
+  - {name: The Nature Conservancy, sitemap: "https://careers.tnc.org/us/en/sitemap.xml", job_url: '/job/'}
+  - {name: Dewberry, sitemap: "https://careers-dewberry.icims.com/sitemap.xml", job_url: '/jobs/\d+/'}
+  - {name: Natural Resources Defense Council, sitemap: "https://careers-nrdc.icims.com/sitemap.xml", job_url: '/jobs/\d+/'}
+  - {name: Cadmus Group, sitemap: "https://careers-cadmusgroup.icims.com/sitemap.xml", job_url: '/jobs/\d+/'}

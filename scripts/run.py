@@ -12,6 +12,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fetch  # noqa: E402
+import sitemap_jobs  # noqa: E402
 import score  # noqa: E402
 
 ROOT = fetch.ROOT
@@ -34,9 +35,15 @@ def load_boards():
                 for s in slugs:
                     boards[(ats, s)] = s.replace("-", " ").replace("_", " ").title()
     for ats, rows in (yaml.safe_load((ROOT / "companies.yml").read_text()) or {}).items():
+        if ats not in fetch.FETCHERS:
+            continue
         for r in rows or []:
             boards[(ats, r["slug"])] = r["name"]
     return boards
+
+
+def load_sitemap_entries():
+    return (yaml.safe_load((ROOT / "companies.yml").read_text()) or {}).get("sitemap") or []
 
 
 def norm(s):
@@ -96,6 +103,30 @@ def main():
     else:
         print("usajobs: SKIPPED (USAJOBS_EMAIL / USAJOBS_API_KEY secrets are not set)")
 
+    sm_stats = []
+    sm_entries = load_sitemap_entries()
+    if sm_entries:
+        sm_jobs, sm_stats, sm_drops, stopped = sitemap_jobs.fetch_all(sm_entries)
+        for st in sm_stats:
+            print(f"sitemap [{st['employer']}]: {st['urls']} job URLs, {st['fetched']} fetched, {st['cached']} cached, "
+                  f"{st['gone']} gone, {st['errors']} errors, {st['no_posting']} without JobPosting"
+                  + ("".join(f"\n  note: {n}" for n in st["notes"])))
+        for host, why in stopped.items():
+            print(f"sitemap: host stopped {host}: {why}")
+        for d in sm_drops:
+            print("  sitemap dropped:", d)
+        attempted = sum(st["urls"] + (1 if st["urls"] == 0 and st["errors"] else 0) - st["gone"] for st in sm_stats)
+        errs = sum(st["errors"] for st in sm_stats)
+        if attempted and errs / attempted > 0.30:
+            fail(f"sitemap source: {errs} of {attempted} pages errored (>30%)")
+        for st in sm_stats:
+            if st["urls"] == 0:
+                fail(f"sitemap source {st['employer']} listed zero job URLs ({'; '.join(st['notes']) or 'empty sitemap'})")
+        if not sm_jobs:
+            fail("sitemap source returned zero jobs")
+        print(f"sitemap: {len(sm_jobs)} usable postings")
+        raw += sm_jobs
+
     today = date.today()
     cutoff = (today - timedelta(days=MAX_AGE_DAYS)).isoformat()
     prev = previous_added()
@@ -129,6 +160,8 @@ def main():
             pay=j["pay"], posted=j["posted"] or today.isoformat(), type=res["type"], url=j["url"],
             score=res["score"], tags=res["tags"], excerpt=excerpt, debug=res["debug"], _src=j["ats"],
             _pass=j.get("pass")))
+        if j["ats"] == "sitemap":
+            kept[-1]["_desc_only"] = not res["debug"]["title_hits"]
 
     # de-duplicate: same apply URL, or same company+title+location
     kept.sort(key=lambda j: -j["score"])
@@ -157,9 +190,15 @@ def main():
             pulled_by_pass[j["pass"]] = pulled_by_pass.get(j["pass"], 0) + 1
     for p in sorted(pulled_by_pass):
         print(f"usajobs pass {p}: pulled {pulled_by_pass[p]} unique, kept {sum(1 for j in jobs if j['_pass'] == p)}")
+    for st in sm_stats:
+        got = [j for j in jobs if j["_src"] == "sitemap" and j["company"] == st["employer"]]
+        print(f"sitemap kept [{st['employer']}]: pulled {st['urls'] - st['gone'] - st['errors']} postings, kept {len(got)}")
+        for j in got:
+            print(f"  sitemap job: {j['title']} | {j['company']} | {j['loc']}" + ("  [description-only]" if j.get("_desc_only") else ""))
     for j in jobs:
         j.pop("_src")
         j.pop("_pass")
+        j.pop("_desc_only", None)
     out = ROOT / "site" / "jobs.json"
     out.write_text(json.dumps({"generated": datetime.now(timezone.utc).isoformat(timespec="minutes"),
                                "count": len(jobs), "jobs": jobs}, separators=(",", ":"), ensure_ascii=False))
