@@ -16,7 +16,10 @@ feeds, scores them with plain rules, writes `jobs.json`, and publishes the site 
 
 ## Where jobs come from
 - Public job-board feeds from Greenhouse, Lever and Ashby (no scraping).
-- The USAJobs API, once a day.
+- The USAJobs API, once a day, by occupational series: environmental / natural-resource series
+  (0028, 0029, 0401, 0408, 0460, 0457, 1301) for the DC area and remote, plus the general program
+  series 0343 and 0301 combined with sustainability, environmental, climate and energy keywords.
+  Edit the lists at the top of `scripts/fetch.py` to change them.
 - `companies.yml`: employers you add by hand.
 - `boards.json`: boards found automatically. Every Sunday the **Weekly board discovery** workflow
   crawls community-maintained lists of public board names, keeps boards that have at least one
@@ -43,9 +46,13 @@ own site) cannot be added.
 
 ## Edit keywords and rules
 Everything is in `keywords.yml`, with comments: title terms, description terms, supply-chain
-phrases, levels to drop (director, VP, senior...), max years of experience, false-match
-exclusions, licenses, boilerplate phrases and the DC commute-zone patterns. No code changes needed.
+phrases, levels to drop (director, VP...), project/program titles (shown only with a
+sustainability term in the title), max years of experience, false-match exclusions (engineer,
+attorney, vehicle-inspection roles), licenses, boilerplate phrases and the DC commute-zone patterns (DC and Northern Virginia; Maryland-only jobs are hidden, US-wide
+remote jobs stay). No code changes needed.
 Use `?debug=1` on the site (e.g. `.../sustainability-jobs/?debug=1`) to see each job's score breakdown.
+
+Rule tests: `python scripts/test_score.py` (run it after editing `keywords.yml`).
 
 To try a change before committing:
 ```
