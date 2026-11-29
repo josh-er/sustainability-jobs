@@ -7,17 +7,20 @@ How things work and how to operate them: `README.md`. All tuning: `keywords.yml`
 (hand-added) and `boards.json` (weekly discovery, do not edit).
 
 ## 1. Current state (as of 2026-11-29)
-- Live site: https://josh-er.github.io/sustainability-jobs/
-- Jobs shown: **15**. Source mix: Greenhouse 6, Lever 2, Ashby 3, USAJobs 4.
-- Last successful "Daily jobs update" run: 2026-11-29 03:31 UTC (run 46220760484, started by hand).
-  All runs so far were started by hand. The first scheduled run (daily 10:17 UTC) and the first weekly
-  discovery run (Sundays 08:43 UTC) have not been observed yet. Check the Actions tab for them.
-- Pulled by that run: Greenhouse 4,403, Lever 3,753, Ashby 283, USAJobs 44 (pass A 29, pass B 15).
-  46 boards crawled, 0 errored. Kept: Greenhouse 6, Lever 2, Ashby 3, USAJobs 4 (pass A 2, pass B 2).
-- Git: branch `main`, clean, everything pushed except possibly this file (see the last commit). No wip branches.
-  Secrets `USAJOBS_EMAIL` and `USAJOBS_API_KEY` are set in the repo.
+- Live site: https://josh-er.github.io/sustainability-jobs/ (more places to look: .../places.html, 83 employers).
+- Jobs shown: **19** (run 46301436350, hand-started, 9m20s, success). Source mix: Greenhouse 8, Lever 3, Ashby 3, USAJobs 4, sitemap 1 (ICF).
+- Pulled by that run: Greenhouse 1,350, Lever 3,841, Ashby 283, USAJobs 44 (pass A 29, pass B 15), sitemap 970
+  (ICF 344, TNC 73, Dewberry 519, NRDC 22, Cadmus 19). 40 feed boards, 0 errored.
+- Scheduled runs: the weekly discovery ran on its own schedule on 2026-11-29 (17:10 UTC, about 8.5 hours late) and
+  succeeded. The first scheduled *daily* run (10:17 UTC) is still unobserved: it did not fire on 2026-11-29. Check the Actions tab on 2026-11-30.
+- Local, committed and NOT pushed: the 120-day age limit (commit "Raise the job age limit from 60 to 120 days"),
+  plus this file. Locally it adds 2 jobs (Winrock International Technical Lead, Sustainability Services, Remote (US), posted 2026-09-16;
+  Entrata Product Manager, Utilities - Sustainability, Remote (US), posted 2026-09-14). Push needs the user's approval.
+- Secrets `USAJOBS_EMAIL` and `USAJOBS_API_KEY` are set in the repo. Pushes are scanned for secrets: do not commit raw
+  third-party pages without checking (two ICF fixtures held a public Mapbox token; it is redacted).
 - Local runs: `pip install -r requirements.txt`; `python scripts/run.py` (skips USAJobs without the env vars);
-  `python scripts/test_score.py` (34 rule tests, must pass). macOS python.org builds need `SSL_CERT_FILE=/etc/ssl/cert.pem`.
+  tests: `python scripts/test_score.py` (38, rules + age limit) and `python scripts/test_sitemap.py` (43). Both must pass.
+  macOS python.org builds need `SSL_CERT_FILE=/etc/ssl/cert.pem`.
 
 ## 2. Done
 - **Stage 1, data pull** (`scripts/fetch.py`): Greenhouse, Lever, Ashby public feeds (field names verified live),
@@ -25,7 +28,7 @@ How things work and how to operate them: `README.md`. All tuning: `keywords.yml`
   lists of board names (Feashliaa/job-board-aggregator) and keeps boards with a matching job.
 - **Stage 2, scoring** (`scripts/score.py`, `keywords.yml`): title terms count most, capped description terms with
   boilerplate removal, supply-chain rule, level rule, 5-year experience cap, license and false-match exclusions,
-  DC commute-zone location rule, dedupe by apply URL or company+title+location, 60-day age limit.
+  DC commute-zone location rule, dedupe by apply URL or company+title+location, 120-day age limit (was 60).
 - **Stage 3, site** (`site/`): one page, filter bar + list + sticky detail pane on desktop, full-screen detail on
   phone, infinite scroll (20 at a time), New badge, hide job/company, arrow keys + Enter, `?debug=1`. Tested in Chrome
   at desktop and 390px width, 0 console errors.
@@ -44,8 +47,20 @@ How things work and how to operate them: `README.md`. All tuning: `keywords.yml`
 - **companies.yml: 28 confirmed boards** (15 Greenhouse, 6 Lever, 7 Ashby), each confirmed by a live request that
   identified the employer. The old `rti` slug was removed: it is Real-Time Innovations, not RTI International.
 - **Census of 115 employers** with careers URL and hiring system (Appendix A).
+- **Sitemap + JSON-LD source, DONE and live** (`scripts/sitemap_jobs.py`, `sitemap:` section of `companies.yml`): ICF, The Nature
+  Conservancy, Dewberry, NRDC, Cadmus Group. 1 request per second per host, robots.txt, host stopped on first 429, pages cached
+  by URL + lastmod in `.cache-sitemap` (own Actions cache, saved even on failure, weekly refetch staggered 4-7 days), joins the failure
+  rule (zero jobs, or over 30 percent page errors). 42+ tests with 10 real fixtures. First CI crawl took about 9 minutes. Only ICF
+  produced a kept job (a description-only summer intern). Why the others show nothing: location (Richmond, New York, Parsippany...),
+  level, experience, the engineer rule, and the age limit (two Dewberry Fairfax jobs posted 2026-07-28 were over 60 days; at 120 days
+  they are still over, 124 days). 7 NRDC postings have no usable location and are hidden and logged. TNC: only the `/us/en` sitemap is read;
+  six other country sitemaps list different (non-US) jobs. Not added: Exelon, General Dynamics, WWF.
+- **"More places to look" page, DONE and live** (`employers_manual.yml`, 83 employers, `scripts/build_places.py` -> `site/places.html`,
+  linked from the header; groups: Workday, city and county governments, universities and utilities, other; weak census evidence shown as "System unknown").
 
 ## 3. Decisions (do not re-litigate without new information)
+- **Age limit is 120 days** (was 60). Why: the user wants older postings that are still open; employers on sitemap and
+  feed sources often leave jobs up for months. USAJobs stays at `DatePosted=60`, the most its API allows.
 - **Workable: skipped.** Only 2 of 115 employers use it (Carbon180, Union of Concerned Scientists). It is one giant
   all-customers feed (https://www.workable.com/boards/workable.xml, gzip only, no filtering, one request per hour),
   public and documented for programmatic use, but it does not fit the board-by-board design and is not worth it for 2 employers.
@@ -62,32 +77,18 @@ How things work and how to operate them: `README.md`. All tuning: `keywords.yml`
 - No LinkedIn, Indeed or Workday. Public, automated-access-friendly sources only. No tracker, saved list, accounts or digest.
 
 ## 4. In progress or not started (exact state of each)
-- **Sitemap + JSON-LD source (ICF, TNC, Dewberry, NRDC, Cadmus): BUILT (committed, not pushed; first CI run takes ~20 min).** `scripts/sitemap_jobs.py`, config in `companies.yml` `sitemap:`, 42 tests in `scripts/test_sitemap.py`. Local run: pulled ICF 344, TNC 73, Dewberry 519, NRDC 22, Cadmus 19; kept 1 (ICF summer intern, description-only). 7 NRDC jobs hidden: location unknown. Exelon, General Dynamics, WWF not added. Original feasibility findings:
-  robots.txt allows job pages on all five; sitemaps list job URLs (ICF 344, TNC 219, Dewberry 520, NRDC 23, Cadmus 20);
-  job pages carry schema.org JobPosting JSON-LD. iCIMS pages (Dewberry, NRDC, Cadmus, General Dynamics) have title,
-  datePosted, validThrough, hiringOrganization, jobLocation, description, url. Phenom pages (ICF, TNC) have title,
-  datePosted, hiringOrganization, jobLocation, description. None has jobLocationType (remote flag) or
-  applicantLocationRequirements, so remote must be read from the text. Raw strong-title counts by URL slug (before
-  location, level and engineer filters): ICF 25, TNC 18, Dewberry 12, NRDC 4, Cadmus 2. Also readable the same way:
-  Pepco/Exelon (91 URLs, JSON-LD including baseSalary, but its platform is not really iCIMS) and General Dynamics (8 URLs,
-  0 hits). World Wildlife Fund: its sitemap listed only 1 URL, JSON-LD unverified. Plan: one generic reader (sitemap ->
-  job URLs -> JSON-LD), at most 1 request per second per host, cache, same scoring rules, add to the failure rule, with a
-  small config listing the sources. Not yet agreed with the user whether to build it.
-- **"More places to look" page: BUILT (committed, not pushed)** from `employers_manual.yml` (83 employers) via `scripts/build_places.py` -> `site/places.html`. Original idea: Idea: a static page on the site linking the census employers we cannot
-  pull (Workday, NEOGOV, custom and others), so the user can check them by hand. No design or code exists. The data
-  source would be Appendix A. Needs the user's go-ahead and a design decision (separate page vs a link from the main page).
-- **Recall test: NOT STARTED.** The user finds 10 jobs she would apply to (anywhere), then we check each against
-  `jobs.json` and, for each miss, record why (source not covered, rule dropped it, or too old). The result decides which
-  sources and rules to widen.
-- **Optional USAJobs probe for series 0028: NOT RUN.** The script was written outside the repo and is gone (rewrite is
-  about 30 lines). It queries 0028, 0401 and 1301 three ways (no location filter, DC area, remote), with and without
-  `DatePosted=60`, printing the exact parameters and counts, to tell a supply limit from a query problem. It needs
-  `USAJOBS_EMAIL` and `USAJOBS_API_KEY` in a normal terminal; this session cannot read the GitHub secrets.
-- **Oracle HCM job API test (Arlington County, WMATA, Abt): NOT RUN.** Their candidate pages are JavaScript-only, with no
-  robots.txt, no sitemaps and no JSON-LD. Oracle Candidate Experience sites normally have a public REST API; this is
-  unverified. Test one request each (robots first, 1 request per second) before deciding on a connector.
-- **Calibration with the user: NOT STARTED.** Pull a random sample of 50 jobs, label relevant or not, target 80 percent
-  relevant, then tune `keywords.yml`. With 15 jobs the sample would be everything, so wait for wider coverage.
+- **Recall test: NOT STARTED. This is the next action.** The user finds 10 jobs she would apply to (anywhere), then we check each
+  against `jobs.json` and, for each miss, record why (source not covered, rule dropped it, too old, or location). The result
+  decides which sources and rules to widen.
+- **Optional USAJobs probe for series 0028: NOT RUN.** The script is gone (rewrite about 30 lines). It queries 0028, 0401 and 1301 three
+  ways (no location filter, DC area, remote), with and without `DatePosted=60`, printing parameters and counts, to tell a supply limit from
+  a query problem. Needs `USAJOBS_EMAIL` and `USAJOBS_API_KEY` in a normal terminal.
+- **Oracle HCM job API test (Arlington County, WMATA, Abt): NOT RUN.** Candidate pages are JavaScript-only with no robots.txt, sitemaps or
+  JSON-LD. Oracle Candidate Experience sites normally have a public REST API; unverified. Test one request each (robots first, 1 per second).
+- **More sitemap employers: NOT STARTED.** Exelon/Pepco (91 URLs), General Dynamics (8 URLs, 0 hits), World Wildlife Fund (1 URL listed,
+  JSON-LD unverified). Adding one is a config line if its pages carry JobPosting JSON-LD.
+- **Calibration with the user: NOT STARTED.** Random sample of 50 jobs, label relevant or not, target 80 percent relevant, then tune
+  `keywords.yml`. With 19 jobs the sample is everything, so wait for wider coverage.
 
 ## 5. Known issues
 - **DC Water's census row is wrong.** The "Oracle Cloud HCM" evidence was a supplier-registration link, not a careers page.
@@ -96,21 +97,23 @@ How things work and how to operate them: `README.md`. All tuning: `keywords.yml`
   rate-limited; it was dropped from the final 115). Oceana's ADP hint came from a third-party snippet, so the census lists it
   as "not identified". Pepco/Exelon's "iCIMS" label came from a link to iCIMS's privacy page; its job pages look like another platform.
 - **Workday hosts may block this connection for a while** (HTTP 429 on 8 of 11 tenants). Do not retry quickly, and stop on the first 429.
-- **Scheduled runs unverified:** all runs so far were manual. Check the first scheduled daily run and the first weekly
-  discovery run in the Actions tab. The discovery workflow commits `boards.json` and needs `contents: write`.
+- **Scheduled runs:** the weekly discovery ran by schedule and succeeded (it committed `boards.json`). The first scheduled daily run is
+  unobserved. GitHub scheduled runs can be delayed by hours or skipped.
+- **Weekly discovery changes the Greenhouse board list a lot between weeks** (29 -> 22 boards on 2026-11-29: 9 dropped, 2 added). It re-tests
+  every board against the current rules, so boards whose only matches are now excluded (Maryland, engineer, vehicle inspector) fall out; no live job lost.
 - **Ashby `isRemote` can be false while the location text says Remote** (seen on stale 2024 postings); remote is read from the flag.
 - **Seed list quality:** most slugs were chosen by probing, not by DC relevance; most DC employers are on systems we cannot pull.
 - USAJobs keyword search matches the word anywhere, hence the series queries; federal entry-level sustainability supply is thin.
 
 ## 6. Next steps, in order
-1. **NEXT ACTION: recall test with the user** (10 jobs she would apply to; check each against `jobs.json`; record the
-   reason for each miss). It decides which of the next items matter.
-2. Run the optional USAJobs probe for series 0028 in a normal terminal (settles whether the series queries miss jobs).
-3. Test Oracle HCM's job API for Arlington County, WMATA and Abt (3 requests plus robots).
-4. If the user agrees, build the sitemap + JSON-LD source for the 5 employers (then Exelon, General Dynamics, WWF).
-   Re-run the guard check against Appendix B and keep the 34 tests passing.
-5. Build the "More places to look" page from Appendix A, if the user wants it.
-6. Check the first scheduled daily and weekly runs in the Actions tab.
+1. **NEXT ACTION: recall test with the user** (10 jobs she would apply to; check each against `jobs.json`; record the reason for each
+   miss). It decides which of the next items matter.
+2. Get the user's approval, then push the 120-day change and this file; run "Daily jobs update" by hand and confirm 21 jobs
+   (19 plus the 2 added) or explain any difference.
+3. Check the first scheduled daily run in the Actions tab (2026-11-30, 10:17 UTC, may be late).
+4. Run the optional USAJobs probe for series 0028 in a normal terminal.
+5. Test Oracle HCM's job API for Arlington County, WMATA and Abt (3 requests plus robots).
+6. Add more sitemap employers (Exelon, General Dynamics, WWF) if the recall test points there. Keep both test files passing.
 7. Calibration with the user once coverage is wider; tune `keywords.yml`.
 
 ## Appendix A: census of 115 employers (employer | type | hiring system | careers URL)
