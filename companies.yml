@@ -2,17 +2,31 @@
 #   slug = the part of the careers-page URL after the host:
 #     boards.greenhouse.io/<slug>   jobs.lever.co/<slug>   jobs.ashbyhq.com/<slug>
 #   name = how it is shown on the site.
+# Every board below was confirmed with a live request that identified the employer.
 # The weekly discovery run finds many more boards on its own (see boards.json).
 greenhouse:
-  - {slug: rti, name: RTI International}
   - {slug: greenpeace, name: Greenpeace USA}
   - {slug: sunnova, name: Sunnova}
   - {slug: energyhub, name: EnergyHub}
   - {slug: pivotbio, name: Pivot Bio}
   - {slug: carbonchain, name: CarbonChain}
+  - {slug: winrock, name: Winrock International}
+  - {slug: americancleanpowerassociationacp, name: American Clean Power Association}
+  - {slug: evergreenaction, name: Evergreen Action}
+  - {slug: apexcompanies, name: Apex Companies}
+  - {slug: apexcompaniescsw, name: Apex Companies - CSW}
+  - {slug: accenturefederalservices, name: Accenture Federal Services}
+  - {slug: thebrattlegroup, name: The Brattle Group}
+  - {slug: solsystems, name: Sol Systems}
+  - {slug: climateimperative, name: Climate Imperative Foundation}
+  - {slug: bezosearthfund, name: Bezos Earth Fund}
 lever:
   - {slug: arcadia, name: Arcadia}
   - {slug: sierraclub, name: Sierra Club}
+  - {slug: erg, name: Eastern Research Group}
+  - {slug: hasi, name: Hannon Armstrong}
+  - {slug: cascade-climate, name: Cascade Climate}
+  - {slug: pacific-environment, name: Pacific Environment}
 ashby:
   - {slug: watershed, name: Watershed}
   - {slug: sweep, name: Sweep}
@@ -20,3 +34,4 @@ ashby:
   - {slug: sylvera, name: Sylvera}
   - {slug: aurorasolar, name: Aurora Solar}
   - {slug: generate, name: Generate Capital}
+  - {slug: dandelion, name: Dandelion Energy}
