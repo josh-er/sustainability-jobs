@@ -35,7 +35,7 @@ cannot read (Workday, NEOGOV, own sites...), each linking to its careers page. T
 `scripts/build_places.py` builds the page on every run and hides any employer whose name is in `companies.yml`.
 No scoring, no filters.
 
-Jobs posted more than 120 days ago are dropped (`MAX_AGE_DAYS` in `scripts/run.py`). The USAJobs query itself
+Jobs posted more than 180 days ago are dropped (`MAX_AGE_DAYS` in `scripts/run.py`). The USAJobs query itself
 is limited to the last 60 days, which is the most its API allows.
 
 Not used: LinkedIn, Indeed, Workday (they forbid automated access or have no public feed).

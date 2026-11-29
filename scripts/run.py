@@ -17,7 +17,7 @@ import sitemap_jobs  # noqa: E402
 import score  # noqa: E402
 
 ROOT = fetch.ROOT
-MAX_AGE_DAYS = 120   # jobs posted longer ago are dropped (USAJobs itself is queried with DatePosted=60, its maximum)
+MAX_AGE_DAYS = 180   # jobs posted longer ago are dropped (USAJobs itself is queried with DatePosted=60, its maximum)
 PREV_URL = "https://josh-er.github.io/sustainability-jobs/jobs.json"
 
 

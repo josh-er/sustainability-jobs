@@ -13,8 +13,8 @@ How things work and how to operate them: `README.md`. All tuning: `keywords.yml`
   (ICF 344, TNC 73, Dewberry 519, NRDC 22, Cadmus 19). 40 feed boards, 0 errored.
 - Scheduled runs: the weekly discovery ran on its own schedule on 2026-11-29 (17:10 UTC, about 8.5 hours late) and
   succeeded. The first scheduled *daily* run (10:17 UTC) is still unobserved: it did not fire on 2026-11-29. Check the Actions tab on 2026-11-30.
-- Local, committed and NOT pushed: the 120-day age limit (commit "Raise the job age limit from 60 to 120 days"),
-  plus this file. Locally it adds 2 jobs (Winrock International Technical Lead, Sustainability Services, Remote (US), posted 2026-09-16;
+- Local, committed and NOT pushed: the 180-day age limit (commits raising 60 -> 120 -> 180 days),
+  plus this file. At 120 days it added 2 jobs (Winrock International Technical Lead, Sustainability Services, Remote (US), posted 2026-09-16;
   Entrata Product Manager, Utilities - Sustainability, Remote (US), posted 2026-09-14). Push needs the user's approval.
 - Secrets `USAJOBS_EMAIL` and `USAJOBS_API_KEY` are set in the repo. Pushes are scanned for secrets: do not commit raw
   third-party pages without checking (two ICF fixtures held a public Mapbox token; it is redacted).
@@ -28,7 +28,7 @@ How things work and how to operate them: `README.md`. All tuning: `keywords.yml`
   lists of board names (Feashliaa/job-board-aggregator) and keeps boards with a matching job.
 - **Stage 2, scoring** (`scripts/score.py`, `keywords.yml`): title terms count most, capped description terms with
   boilerplate removal, supply-chain rule, level rule, 5-year experience cap, license and false-match exclusions,
-  DC commute-zone location rule, dedupe by apply URL or company+title+location, 120-day age limit (was 60).
+  DC commute-zone location rule, dedupe by apply URL or company+title+location, 180-day age limit (was 60).
 - **Stage 3, site** (`site/`): one page, filter bar + list + sticky detail pane on desktop, full-screen detail on
   phone, infinite scroll (20 at a time), New badge, hide job/company, arrow keys + Enter, `?debug=1`. Tested in Chrome
   at desktop and 390px width, 0 console errors.
@@ -52,15 +52,14 @@ How things work and how to operate them: `README.md`. All tuning: `keywords.yml`
   by URL + lastmod in `.cache-sitemap` (own Actions cache, saved even on failure, weekly refetch staggered 4-7 days), joins the failure
   rule (zero jobs, or over 30 percent page errors). 42+ tests with 10 real fixtures. First CI crawl took about 9 minutes. Only ICF
   produced a kept job (a description-only summer intern). Why the others show nothing: location (Richmond, New York, Parsippany...),
-  level, experience, the engineer rule, and the age limit (two Dewberry Fairfax jobs posted 2026-07-28 were over 60 days; at 120 days
-  they are still over, 124 days). 7 NRDC postings have no usable location and are hidden and logged. TNC: only the `/us/en` sitemap is read;
+  level, experience, the engineer rule, and the age limit (two Dewberry Fairfax jobs posted 2026-07-28 were 124 days old, so 180 days now keeps them). 7 NRDC postings have no usable location and are hidden and logged. TNC: only the `/us/en` sitemap is read;
   six other country sitemaps list different (non-US) jobs. Not added: Exelon, General Dynamics, WWF.
 - **"More places to look" page, DONE and live** (`employers_manual.yml`, 83 employers, `scripts/build_places.py` -> `site/places.html`,
   linked from the header; groups: Workday, city and county governments, universities and utilities, other; weak census evidence shown as "System unknown").
 
 ## 3. Decisions (do not re-litigate without new information)
-- **Age limit is 120 days** (was 60). Why: the user wants older postings that are still open; employers on sitemap and
-  feed sources often leave jobs up for months. USAJobs stays at `DatePosted=60`, the most its API allows.
+- **Age limit is 180 days** (was 60, then 120). Why: two well-matched Dewberry jobs (Environmental Scientist II and III, Fairfax, VA)
+  were 124 days old and still open; employers on sitemap and feed sources often leave jobs up for months. USAJobs stays at `DatePosted=60`, the most its API allows.
 - **Workable: skipped.** Only 2 of 115 employers use it (Carbon180, Union of Concerned Scientists). It is one giant
   all-customers feed (https://www.workable.com/boards/workable.xml, gzip only, no filtering, one request per hour),
   public and documented for programmatic use, but it does not fit the board-by-board design and is not worth it for 2 employers.
@@ -108,7 +107,7 @@ How things work and how to operate them: `README.md`. All tuning: `keywords.yml`
 ## 6. Next steps, in order
 1. **NEXT ACTION: recall test with the user** (10 jobs she would apply to; check each against `jobs.json`; record the reason for each
    miss). It decides which of the next items matter.
-2. Get the user's approval, then push the 120-day change and this file; run "Daily jobs update" by hand and confirm 21 jobs
+2. Get the user's approval, then push the 180-day change and this file (done, see section 1 once updated); run "Daily jobs update" by hand and confirm 21 jobs
    (19 plus the 2 added) or explain any difference.
 3. Check the first scheduled daily run in the Actions tab (2026-11-30, 10:17 UTC, may be late).
 4. Run the optional USAJobs probe for series 0028 in a normal terminal.
