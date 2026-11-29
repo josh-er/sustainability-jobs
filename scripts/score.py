@@ -34,6 +34,7 @@ def load_keywords(path=ROOT / "keywords.yml"):
     kw["_sc_phr"] = _terms(kw["supply_chain_phrases"])
     kw["_drop"] = _any(kw["drop_title"])
     kw["_level"] = _any(kw["level_keep"])
+    kw["_mgmt"] = _any(kw["management_titles"])
     kw["_ex_title"] = _any(kw["exclude_title"])
     kw["_ex_desc"] = _any(kw["exclude_description"])
     kw["_license"] = _any(kw["license_required"])
@@ -174,7 +175,9 @@ def evaluate(job, kw):
     level = kw["_level"].search(title)
     need = kw["description_min_terms_stripped"] if stripped else kw["description_min_terms"]
 
-    if sc_title:
+    if kw["_mgmt"].search(title) and not title_hits:
+        ok, why = False, "project/program title needs a sustainability term in the title"
+    elif sc_title:
         ok = bool(title_hits) or len(sc_phr) >= 2
         why = "supply chain needs sustainability title or 2+ phrases"
     elif title_hits:

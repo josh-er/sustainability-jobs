@@ -42,6 +42,13 @@ CASES = [
     ("A3 attorney hidden", J("Trial Attorney - Environmental Defense Section"), False),
     ("A4 inspector hidden", J("Virginia State Safety & Emissions Inspector", "Springfield, VA"), False),
     ("A4 emissions still strong elsewhere", J("Emissions Reduction Analyst"), True),
+    # Change B: project / program roles
+    ("B sustainability program manager", J("Sustainability Program Manager"), True),
+    ("B generic program manager", J("Program Manager, IT Infrastructure"), False),
+    ("B generic project coordinator", J("Project Coordinator"), False),
+    ("B program analyst needs term", J("Program Analyst"), False),
+    ("B climate program analyst", J("Climate Program Analyst"), True),
+    ("B no ranking boost", J("Sustainability Program Manager"), True),
 ]
 
 bad = 0
@@ -50,5 +57,11 @@ for name, job, want in CASES:
     if got != want:
         bad += 1
         print(f"FAIL {name}: expected {want}, got {got} ({res.get('reason')})")
-print(f"{len(CASES) - bad}/{len(CASES)} passed")
+# B: program-management titles get no boost relative to an equivalent title
+a = score.evaluate(J("Sustainability Program Manager"), kw)[1]["score"]
+b = score.evaluate(J("Sustainability Specialist"), kw)[1]["score"]
+if a > b:
+    bad += 1
+    print(f"FAIL B boost: program manager {a} > specialist {b}")
+print(f"{len(CASES) + 1 - bad}/{len(CASES) + 1} passed")
 sys.exit(1 if bad else 0)

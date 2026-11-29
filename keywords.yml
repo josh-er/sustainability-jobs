@@ -101,6 +101,16 @@ level_keep:
   - intern
   - internship
 
+# Project / program roles: shown ONLY if the title also has a strong sustainability term
+# (e.g. "Sustainability Program Manager" yes, "Program Manager, IT Infrastructure" no).
+# They get no ranking boost.
+management_titles:
+  - project manager
+  - program manager
+  - project coordinator
+  - program coordinator
+  - program analyst
+
 # Hide the job if the text says N+ years of experience and N is above this.
 max_years: 5
 
