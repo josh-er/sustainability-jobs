@@ -115,6 +115,17 @@ exclude_title:
   - environmental services
   - software engineer
   - developer
+  - engineer          # any form: engineer, engineers, engineering (her rule)
+  - engineering
+  - attorney          # her rule
+  # automotive / vehicle inspection roles (her rule). Title only, so 'emissions' still counts
+  # as a strong term everywhere else.
+  - automotive
+  - vehicle inspection
+  - motor vehicle
+  - mechanic
+  - emissions inspector
+  - vehicle inspector
   - account executive
   - sales
   - recruiter
@@ -153,7 +164,9 @@ boilerplate_phrases:
   - who we are
   - our mission is
 
-# Commute zone (regular expressions, lowercase). Baltimore is NOT in the zone.
+# Commute zone (regular expressions, lowercase): DC and Northern Virginia only.
+# Maryland is NOT in the zone (her rule). A job located only in Maryland is hidden;
+# a job that also lists a DC or Virginia location stays. US-wide remote jobs stay.
 zone:
   - '\bdc\b'
   - '\bd\.c\.'
@@ -167,5 +180,3 @@ zone:
   - 'leesburg|ashburn|herndon|reston|mclean|tysons|vienna,? (va|virginia)|chantilly|springfield,? (va|virginia)|annandale|sterling,? (va|virginia)'
   - 'prince william|manassas|woodbridge,? (va|virginia)'
   - 'northern virginia|\bnova\b|\bdmv\b|national capital'
-  - 'montgomery county,? (md|maryland)?|bethesda|rockville|silver spring|gaithersburg|germantown,? (md|maryland)|takoma park|chevy chase|wheaton,? (md|maryland)'
-  - "prince george'?s|college park|greenbelt|hyattsville|bowie|largo,? (md|maryland)|upper marlboro|landover|lanham|beltsville"

@@ -14,7 +14,7 @@ STATE_RE = re.compile(r"(?<![A-Za-z])(?:" + "|".join(STATES) + r")(?![A-Za-z])")
 STATE_NAME_RE = re.compile(r"\b(?:alabama|alaska|arizona|arkansas|california|colorado|connecticut|"
                            r"delaware|florida|georgia|hawaii|idaho|illinois|indiana|iowa|kansas|"
                            r"kentucky|louisiana|maine|massachusetts|michigan|minnesota|mississippi|"
-                           r"missouri|montana|nebraska|nevada|new hampshire|new jersey|new mexico|"
+                           r"maryland|missouri|montana|nebraska|nevada|new hampshire|new jersey|new mexico|"
                            r"new york|north carolina|north dakota|ohio|oklahoma|oregon|pennsylvania|"
                            r"rhode island|south carolina|south dakota|tennessee|texas|utah|vermont|"
                            r"west virginia|washington state|wisconsin|wyoming)\b")
@@ -23,7 +23,7 @@ FOREIGN_RE = re.compile(
     r"\b(canada|united kingdom|uk|ireland|europe|european union|eu|emea|apac|asia|india|germany|"
     r"france|spain|italy|netherlands|poland|portugal|mexico|brazil|latam|australia|new zealand|"
     r"singapore|japan|china|israel|south africa|nigeria|kenya|philippines|colombia|argentina)\b", re.I)
-OK_STATES = {"DC", "VA", "MD"}
+OK_STATES = {"DC", "VA"}  # remote limited to Maryland (or any other state) is hidden
 
 
 def load_keywords(path=ROOT / "keywords.yml"):
