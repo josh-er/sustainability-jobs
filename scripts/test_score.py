@@ -63,5 +63,19 @@ b = score.evaluate(J("Sustainability Specialist"), kw)[1]["score"]
 if a > b:
     bad += 1
     print(f"FAIL B boost: program manager {a} > specialist {b}")
-print(f"{len(CASES) + 1 - bad}/{len(CASES) + 1} passed")
+# age limit: 120 days (see run.py)
+import run  # noqa: E402
+from datetime import date, timedelta  # noqa: E402
+today = date(2026, 11, 29)
+cut = run.age_cutoff(today)
+AGE = [("age limit is 120", run.MAX_AGE_DAYS == 120),
+       ("100 days old kept", (today - timedelta(days=100)).isoformat() >= cut),
+       ("120 days old kept", (today - timedelta(days=120)).isoformat() >= cut),
+       ("121 days old dropped", (today - timedelta(days=121)).isoformat() < cut)]
+for name, ok in AGE:
+    if not ok:
+        bad += 1
+        print(f"FAIL {name}")
+total = len(CASES) + 1 + len(AGE)
+print(f"{total - bad}/{total} passed")
 sys.exit(1 if bad else 0)

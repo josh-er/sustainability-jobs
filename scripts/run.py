@@ -17,8 +17,13 @@ import sitemap_jobs  # noqa: E402
 import score  # noqa: E402
 
 ROOT = fetch.ROOT
-MAX_AGE_DAYS = 60
+MAX_AGE_DAYS = 120   # jobs posted longer ago are dropped (USAJobs itself is queried with DatePosted=60, its maximum)
 PREV_URL = "https://josh-er.github.io/sustainability-jobs/jobs.json"
+
+
+def age_cutoff(today, max_days=None):
+    """Oldest allowed posted date (ISO string)."""
+    return (today - timedelta(days=MAX_AGE_DAYS if max_days is None else max_days)).isoformat()
 
 
 def fail(msg):
@@ -129,7 +134,7 @@ def main():
         raw += sm_jobs
 
     today = date.today()
-    cutoff = (today - timedelta(days=MAX_AGE_DAYS)).isoformat()
+    cutoff = age_cutoff(today)
     prev = previous_added()
     reasons, kept = {}, []
     usa_dropped = []
