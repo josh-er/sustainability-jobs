@@ -78,6 +78,7 @@ check("remote in location text", sj.parse_page(ld(title="Analyst", jobLocation="
 check("remote in title", sj.parse_page(ld(title="Analyst (Remote)", jobLocation="Denver, CO"), "u", "E")["remote"])
 check("remote in description", sj.parse_page(ld(title="Analyst", jobLocation="Denver, CO",
       description="<p>This is a fully remote position.</p>"), "u", "E")["remote"])
+check("TNC style Remote_VA is remote", sj.parse_page(ld(title="Analyst", jobLocation="Remote_VA, VA"), "u", "E")["remote"])
 check("on-site is not remote", not sj.parse_page(ld(title="Analyst", jobLocation="Denver, CO",
       description="<p>Office based. Some remote sensing experience.</p>"), "u", "E")["remote"])
 check("ICF 'US Remote' with office list is remote", page("icf_energy_markets_remote")["remote"])

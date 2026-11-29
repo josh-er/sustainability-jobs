@@ -1,3 +1,4 @@
 .cache/
 site/jobs.json
 __pycache__/
+.cache-sitemap/

@@ -29,11 +29,23 @@ jobs:
           path: .cache
           key: http-cache-${{ github.run_id }}
           restore-keys: http-cache-
+      - name: Restore sitemap page cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .cache-sitemap
+          key: sitemap-pages-${{ github.run_id }}
+          restore-keys: sitemap-pages-
       - name: Pull, score, write site/jobs.json
         env:
           USAJOBS_EMAIL: ${{ secrets.USAJOBS_EMAIL }}
           USAJOBS_API_KEY: ${{ secrets.USAJOBS_API_KEY }}
         run: python scripts/run.py
+      - name: Save sitemap page cache (even if the run failed, so a retry resumes)
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .cache-sitemap
+          key: sitemap-pages-${{ github.run_id }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

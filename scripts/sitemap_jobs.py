@@ -23,12 +23,13 @@ import xml.etree.ElementTree as ET
 from datetime import date, datetime, timezone
 
 import fetch
-from fetch import CACHE_DIR, UA, html_to_text, iso_date, money
+from fetch import ROOT, UA, html_to_text, iso_date, money
 
-PAGE_TTL = 7 * 24 * 3600      # every page is re-fetched at least weekly
+PAGE_TTL = 7 * 24 * 3600      # every page is re-fetched at least weekly (see _ttl: staggered over days 4-7)
 SITEMAP_TTL = 6 * 3600
 HOST_GAP = 1.0                # seconds between requests to one host
-PAGE_CACHE = CACHE_DIR / "sitemap_pages"
+# Own folder, so the workflow can cache it separately from the feed cache and save it even on a failed run.
+PAGE_CACHE = ROOT / ".cache-sitemap"
 
 _gap_lock = threading.Lock()
 _next_at = {}
@@ -234,7 +235,7 @@ def pay_string(posting):
 
 
 REMOTE_TEXT = re.compile(
-    r"\b(remote|telework|telecommut\w*|work(?:ing)? from home)\b", re.I)
+    r"(?<![A-Za-z])(remote|telework|telecommut\w*|work(?:ing)? from home)(?![A-Za-z])", re.I)  # also "Remote_VA"
 REMOTE_DESC = re.compile(
     r"(fully|100%|100 percent|completely)\s+remote|remote\s*(?:position|role|opportunity|eligible|-eligible)|"
     r"this (?:is a |position is |role is )?remote|work(?:s)? remotely|(?:us|u\.s\.)[\s\-]*remote|remote[\s\-]*\(?(?:us|u\.s\.)", re.I)
@@ -318,6 +319,19 @@ def _cache_path(url):
     return PAGE_CACHE / (hashlib.sha1(url.encode()).hexdigest() + ".json")
 
 
+def _ttl(url):
+    """Weekly refetch, staggered per URL (4 to 7 days) so a whole employer is not re-crawled on one day."""
+    return PAGE_TTL - (int(hashlib.sha1(url.encode()).hexdigest()[:4], 16) % 4) * 24 * 3600
+
+
+def prune(keep_urls):
+    """Delete cached pages whose URL left every sitemap."""
+    keep = {_cache_path(u).name for u in keep_urls}
+    for f in PAGE_CACHE.glob("*.json") if PAGE_CACHE.exists() else []:
+        if f.name not in keep:
+            f.unlink()
+
+
 def _load(url):
     try:
         return json.loads(_cache_path(url).read_text())
@@ -343,9 +357,10 @@ def fetch_employer(entry, log=print, now=None):
         st["notes"].append(f"sitemap failed: {e}")
         return jobs, st, drops
     st["urls"] = len(urls)
+    st["_urls"] = [u for u, _ in urls]
     for url, lastmod in urls:
         rec = _load(url)
-        fresh = rec and rec.get("lastmod") == lastmod and now - rec.get("fetched_at", 0) < PAGE_TTL
+        fresh = rec and rec.get("lastmod") == lastmod and now - rec.get("fetched_at", 0) < _ttl(url)
         if not fresh:
             try:
                 if not robots_allows(url):
@@ -395,6 +410,8 @@ def fetch_all(entries, log=print):
     with cf.ThreadPoolExecutor(max(1, min(len(entries), 6))) as ex:
         for res in ex.map(lambda e: fetch_employer(e, log), entries):
             results.append(res)
+    if all(r[1]["urls"] for r in results):      # only prune when every sitemap was read
+        prune([u for r in results for u in r[1]["_urls"]])
     jobs = [j for r in results for j in r[0]]
     stats = [r[1] for r in results]
     drops = [d for r in results for d in r[2]]
