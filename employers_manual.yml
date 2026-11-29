@@ -1,0 +1,422 @@
+# Employers whose jobs the pipeline cannot pull. Source: census of 115 DC-area employers
+# (progress.md, Appendix A), minus every employer the pipeline now pulls (Greenhouse, Lever, Ashby and
+# the sitemap + JSON-LD source). Shown on the "More places to look" page (site/places.html).
+# system: "unknown" where the census evidence was weak or the page blocked automated access.
+# group: workday | government | universities_utilities | other
+# scripts/build_places.py also hides any entry whose name appears in companies.yml.
+employers:
+- name: ACEEE
+  type: Nonprofit
+  system: unknown
+  group: other
+  url: https://www.aceee.org/careers/
+- name: Alliance for the Chesapeake Bay
+  type: Nonprofit
+  system: unknown
+  group: other
+  url: https://www.allianceforthebay.org/get-involved/careers/
+- name: Alliance to Save Energy
+  type: Nonprofit
+  system: unknown
+  group: other
+  url: https://www.ase.org/careers
+- name: American Council on Renewable Energy
+  type: Nonprofit
+  system: JazzHR
+  group: other
+  url: https://acore.org/about/careers/
+- name: American Forests
+  type: Nonprofit
+  system: unknown
+  group: other
+  url: https://www.americanforests.org/tools-research-reports-and-guides/career-resources/
+- name: Bipartisan Policy Center
+  type: Nonprofit
+  system: ADP
+  group: other
+  url: https://bipartisanpolicy.org/about-us/careers/
+- name: CDP
+  type: Nonprofit
+  system: TeamTailor
+  group: other
+  url: https://www.cdp.net/en/careers
+- name: Carbon180
+  type: Nonprofit
+  system: Workable
+  group: other
+  url: https://carbon180.org/careers/
+- name: Center for American Progress
+  type: Nonprofit
+  system: Jobvite
+  group: other
+  url: https://jobs.jobvite.com/progress/jobs
+- name: Center for Climate and Energy Solutions
+  type: Nonprofit
+  system: Paylocity
+  group: other
+  url: https://www.c2es.org/about/career-opportunities-at-c2es/
+- name: Ceres
+  type: Nonprofit
+  system: unknown
+  group: other
+  url: https://www.ceres.org/careers
+- name: Chesapeake Bay Foundation
+  type: Nonprofit
+  system: Paylocity
+  group: other
+  url: https://www.cbf.org/careers/
+- name: Clean Air Task Force
+  type: Nonprofit
+  system: Breezy
+  group: other
+  url: https://www.catf.us/careers/
+- name: Climate Central
+  type: Nonprofit
+  system: unknown
+  group: other
+  url: https://www.climatecentral.org/what-we-do/jobs
+- name: Climate Power
+  type: Nonprofit
+  system: unknown
+  group: other
+  url: https://climatepower.us/careers/
+- name: Conservation International
+  type: Nonprofit
+  system: Taleo
+  group: other
+  url: https://www.conservation.org/conservation-international-jobs
+- name: Earthjustice
+  type: Nonprofit
+  system: Jobvite
+  group: other
+  url: https://earthjustice.org/about/jobs
+- name: Edison Electric Institute
+  type: Nonprofit
+  system: unknown
+  group: other
+  url: https://www.eei.org/about-eei/eei-careers
+- name: Environment America
+  type: Nonprofit
+  system: unknown
+  group: other
+  url: https://environmentamerica.org/careers/
+- name: Environmental Defense Fund
+  type: Nonprofit
+  system: Workday
+  group: workday
+  url: https://www.edf.org/environmental-careers
+- name: Environmental Integrity Project
+  type: Nonprofit
+  system: unknown
+  group: other
+  url: https://environmentalintegrity.org/about/careers/
+- name: Environmental Investigation Agency
+  type: Nonprofit
+  system: unknown
+  group: other
+  url: https://eia-global.org/careers
+- name: Environmental Law Institute
+  type: Nonprofit
+  system: ADP
+  group: other
+  url: https://www.eli.org/employment
+- name: Environmental Working Group
+  type: Nonprofit
+  system: unknown
+  group: other
+  url: https://www.ewg.org/about-us/careers
+- name: Environmental and Energy Study Institute
+  type: Nonprofit
+  system: unknown
+  group: other
+  url: https://www.eesi.org/about/careers
+- name: Green America
+  type: Nonprofit
+  system: unknown
+  group: other
+  url: https://www.greenamerica.org/about-us/careers
+- name: League of Conservation Voters
+  type: Nonprofit
+  system: unknown
+  group: other
+  url: https://www.lcv.org/careers/
+- name: National Audubon Society
+  type: Nonprofit
+  system: Workday
+  group: workday
+  url: https://www.audubon.org/about/careers
+- name: National Wildlife Federation
+  type: Nonprofit
+  system: UKG/UltiPro
+  group: other
+  url: https://www.nwf.org/About-Us/Careers
+- name: NatureServe
+  type: Nonprofit
+  system: Rippling
+  group: other
+  url: https://www.natureserve.org/careers
+- name: Oceana
+  type: Nonprofit
+  system: unknown
+  group: other
+  url: https://oceana.org/employment-opportunities/
+- name: Pew Charitable Trusts
+  type: Nonprofit
+  system: Workday
+  group: workday
+  url: https://www.pew.org/en/about/careers
+- name: RESOLVE
+  type: Nonprofit
+  system: unknown
+  group: other
+  url: https://resolve.ngo/careers
+- name: RMI
+  type: Nonprofit
+  system: Workday
+  group: workday
+  url: https://rmi.org/about/careers/
+- name: Resources for the Future
+  type: Nonprofit
+  system: own portal
+  group: other
+  url: https://www.rff.org/careers/
+- name: Solar Energy Industries Association
+  type: Nonprofit
+  system: unknown
+  group: other
+  url: https://seia.org/careers
+- name: The Conservation Fund
+  type: Nonprofit
+  system: unknown
+  group: other
+  url: https://www.conservationfund.org/about-us/careers/
+- name: The Wilderness Society
+  type: Nonprofit
+  system: unknown
+  group: other
+  url: https://www.wilderness.org/careers-internships
+- name: Trust for Public Land
+  type: Nonprofit
+  system: CATS
+  group: other
+  url: https://www.tpl.org/careers
+- name: U.S. Green Building Council
+  type: Nonprofit
+  system: ADP
+  group: other
+  url: https://www.usgbc.org/about/careers
+- name: Union of Concerned Scientists
+  type: Nonprofit
+  system: Workable
+  group: other
+  url: https://www.ucs.org/about/jobs
+- name: World Bank Group
+  type: Nonprofit
+  system: Cornerstone
+  group: other
+  url: https://www.worldbank.org/ext/en/careers
+- name: World Resources Institute
+  type: Nonprofit
+  system: own portal
+  group: other
+  url: https://www.wri.org/careers
+- name: World Wildlife Fund
+  type: Nonprofit
+  system: iCIMS
+  group: other
+  url: https://www.worldwildlife.org/careers
+- name: AECOM
+  type: Consultancy
+  system: unknown
+  group: other
+  url: https://aecom.com/careers/
+- name: Abt Global
+  type: Consultancy
+  system: Oracle Cloud HCM
+  group: other
+  url: https://www.abtglobal.com/careers
+- name: Booz Allen Hamilton
+  type: Consultancy
+  system: Workday
+  group: workday
+  url: https://www.boozallen.com/careers.html
+- name: Cadmus / Resource Innovations
+  type: Consultancy
+  system: Workday
+  group: workday
+  url: https://www.resource-innovations.com/careers
+- name: Chemonics
+  type: Consultancy
+  system: Workday
+  group: workday
+  url: https://www.chemonics.com/careers/
+- name: ERM
+  type: Consultancy
+  system: Workday
+  group: workday
+  url: https://www.erm.com/erm-careers/
+- name: Guidehouse
+  type: Consultancy
+  system: Workday
+  group: workday
+  url: https://guidehouse.com/careers
+- name: Jacobs
+  type: Consultancy
+  system: unknown
+  group: other
+  url: https://www.jacobs.com/careers-jacobs
+- name: RTI International
+  type: Consultancy
+  system: unknown
+  group: other
+  url: https://www.rti.org/careers
+- name: Ramboll
+  type: Consultancy
+  system: SmartRecruiters
+  group: other
+  url: https://www.ramboll.com/why-join-ramboll
+- name: Summit Ridge Energy
+  type: Consultancy
+  system: unknown
+  group: other
+  url: https://srenergy.com/
+- name: Tetra Tech
+  type: Consultancy
+  system: unknown
+  group: other
+  url: https://www.tetratech.com/careers/
+- name: WSP USA
+  type: Consultancy
+  system: unknown
+  group: other
+  url: https://www.wsp.com/en-us/careers
+- name: General Dynamics
+  type: Large company
+  system: iCIMS
+  group: other
+  url: https://careers-generaldynamics.icims.com/jobs/search
+- name: Arlington County, VA
+  type: Local gov
+  system: Oracle Cloud HCM
+  group: government
+  url: https://www.arlingtonva.us/Government/Careers
+- name: City of Alexandria, VA
+  type: Local gov
+  system: NEOGOV
+  group: government
+  url: https://www.alexandriava.gov/Jobs
+- name: City of Falls Church, VA
+  type: Local gov
+  system: unknown
+  group: government
+  url: https://fallschurchva.exacthire.com/All_Open_Jobs_at_All_Locations?jobs=%5b%5d
+- name: Commonwealth of Virginia
+  type: Local gov
+  system: unknown
+  group: government
+  url: https://jobs.virginia.gov/
+- name: DC Department of Energy & Environment
+  type: Local gov
+  system: unknown
+  group: government
+  url: https://doee.dc.gov/page/green-pathways-employment-opportunities
+- name: DC Water
+  type: Local gov
+  system: unknown
+  group: government
+  url: https://www.dcwater.com/careers
+- name: District of Columbia Government
+  type: Local gov
+  system: unknown
+  group: government
+  url: https://careers.dc.gov/
+- name: Fairfax County, VA
+  type: Local gov
+  system: NEOGOV
+  group: government
+  url: https://www.fairfaxcounty.gov/topics/jobs
+- name: Fairfax Water
+  type: Local gov
+  system: NEOGOV
+  group: government
+  url: https://www.fairfaxwater.org/careers
+- name: Loudoun County, VA
+  type: Local gov
+  system: NEOGOV
+  group: government
+  url: https://www.loudoun.gov/jobs
+- name: Metropolitan Washington Council of Governments
+  type: Local gov
+  system: unknown
+  group: government
+  url: https://www.mwcog.org/about-us/careers/
+- name: Northern Virginia Regional Commission
+  type: Local gov
+  system: unknown
+  group: government
+  url: https://www.novaregion.org/Jobs.aspx
+- name: Prince William County, VA
+  type: Local gov
+  system: NEOGOV
+  group: government
+  url: https://www.pwcva.gov/department/human-resources/careers
+- name: Virginia DEQ
+  type: Local gov
+  system: unknown
+  group: government
+  url: https://www.deq.virginia.gov/about-deq/careers
+- name: WMATA (Metro)
+  type: Local gov
+  system: Oracle Cloud HCM
+  group: government
+  url: https://www.wmata.com/about/careers.html
+- name: American University
+  type: University
+  system: unknown
+  group: universities_utilities
+  url: https://www.american.edu/hr/careers/
+- name: Catholic University of America
+  type: University
+  system: unknown
+  group: universities_utilities
+  url: https://www.catholic.edu/careers
+- name: George Mason University
+  type: University
+  system: unknown
+  group: universities_utilities
+  url: https://jobs.gmu.edu/
+- name: George Washington University
+  type: University
+  system: PeopleAdmin
+  group: universities_utilities
+  url: https://careers.gwu.edu/?utm_medium=link&utm_campaign=gwhomepage-footer&utm_source=careers
+- name: Georgetown University
+  type: University
+  system: Workday
+  group: workday
+  url: https://careers.georgetown.edu/
+- name: Howard University
+  type: University
+  system: Workday
+  group: workday
+  url: https://hr.howard.edu/careers
+- name: University of the District of Columbia
+  type: University
+  system: unknown
+  group: universities_utilities
+  url: https://www.udc.edu/human-resources/careers-udc
+- name: Dominion Energy
+  type: Utility
+  system: SAP SuccessFactors
+  group: universities_utilities
+  url: https://careers.dominionenergy.com/
+- name: Pepco / Exelon
+  type: Utility
+  system: unknown
+  group: universities_utilities
+  url: https://jobs.exeloncorp.com/careers-home/
+- name: Washington Gas / WGL (AltaGas)
+  type: Utility
+  system: unknown
+  group: universities_utilities
+  url: https://www.washingtongas.com/about-us/careers

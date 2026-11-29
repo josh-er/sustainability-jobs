@@ -12,6 +12,7 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fetch  # noqa: E402
+import build_places  # noqa: E402
 import sitemap_jobs  # noqa: E402
 import score  # noqa: E402
 
@@ -203,6 +204,7 @@ def main():
     out.write_text(json.dumps({"generated": datetime.now(timezone.utc).isoformat(timespec="minutes"),
                                "count": len(jobs), "jobs": jobs}, separators=(",", ":"), ensure_ascii=False))
     print(f"wrote {out} ({out.stat().st_size // 1024} KB)")
+    build_places.main()
 
 
 if __name__ == "__main__":

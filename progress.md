@@ -62,7 +62,7 @@ How things work and how to operate them: `README.md`. All tuning: `keywords.yml`
 - No LinkedIn, Indeed or Workday. Public, automated-access-friendly sources only. No tracker, saved list, accounts or digest.
 
 ## 4. In progress or not started (exact state of each)
-- **Sitemap + JSON-LD source (ICF, TNC, Dewberry, NRDC, Cadmus): NOT STARTED in code.** Feasibility only. Findings:
+- **Sitemap + JSON-LD source (ICF, TNC, Dewberry, NRDC, Cadmus): BUILT (committed, not pushed; first CI run takes ~20 min).** `scripts/sitemap_jobs.py`, config in `companies.yml` `sitemap:`, 42 tests in `scripts/test_sitemap.py`. Local run: pulled ICF 344, TNC 73, Dewberry 519, NRDC 22, Cadmus 19; kept 1 (ICF summer intern, description-only). 7 NRDC jobs hidden: location unknown. Exelon, General Dynamics, WWF not added. Original feasibility findings:
   robots.txt allows job pages on all five; sitemaps list job URLs (ICF 344, TNC 219, Dewberry 520, NRDC 23, Cadmus 20);
   job pages carry schema.org JobPosting JSON-LD. iCIMS pages (Dewberry, NRDC, Cadmus, General Dynamics) have title,
   datePosted, validThrough, hiringOrganization, jobLocation, description, url. Phenom pages (ICF, TNC) have title,
@@ -73,7 +73,7 @@ How things work and how to operate them: `README.md`. All tuning: `keywords.yml`
   0 hits). World Wildlife Fund: its sitemap listed only 1 URL, JSON-LD unverified. Plan: one generic reader (sitemap ->
   job URLs -> JSON-LD), at most 1 request per second per host, cache, same scoring rules, add to the failure rule, with a
   small config listing the sources. Not yet agreed with the user whether to build it.
-- **"More places to look" page: NOT STARTED.** Idea: a static page on the site linking the census employers we cannot
+- **"More places to look" page: BUILT (committed, not pushed)** from `employers_manual.yml` (83 employers) via `scripts/build_places.py` -> `site/places.html`. Original idea: Idea: a static page on the site linking the census employers we cannot
   pull (Workday, NEOGOV, custom and others), so the user can check them by hand. No design or code exists. The data
   source would be Appendix A. Needs the user's go-ahead and a design decision (separate page vs a link from the main page).
 - **Recall test: NOT STARTED.** The user finds 10 jobs she would apply to (anywhere), then we check each against

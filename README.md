@@ -30,6 +30,11 @@ feeds, scores them with plain rules, writes `jobs.json`, and publishes the site 
   crawls community-maintained lists of public board names, keeps boards that have at least one
   matching job, and commits the result. You never edit this file.
 
+"More places to look" (`site/places.html`, linked from the header): a static list of employers the pipeline
+cannot read (Workday, NEOGOV, own sites...), each linking to its careers page. The list is `employers_manual.yml`;
+`scripts/build_places.py` builds the page on every run and hides any employer whose name is in `companies.yml`.
+No scoring, no filters.
+
 Not used: LinkedIn, Indeed, Workday (they forbid automated access or have no public feed).
 
 ## Add a company
