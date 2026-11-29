@@ -127,7 +127,8 @@ def main():
             id=re.sub(r"[^a-z0-9]+", "-", jid.split("://")[-1])[-80:], title=j["title"].strip(),
             company=j["company"], loc=loc, remote=res["area"]["remote"], zone=res["area"]["zone"],
             pay=j["pay"], posted=j["posted"] or today.isoformat(), type=res["type"], url=j["url"],
-            score=res["score"], tags=res["tags"], excerpt=excerpt, debug=res["debug"], _src=j["ats"]))
+            score=res["score"], tags=res["tags"], excerpt=excerpt, debug=res["debug"], _src=j["ats"],
+            _pass=j.get("pass")))
 
     # de-duplicate: same apply URL, or same company+title+location
     kept.sort(key=lambda j: -j["score"])
@@ -150,8 +151,15 @@ def main():
     print(f"kept {len(jobs)} jobs: " + str({s: sum(1 for j in jobs if j['_src'] == s) for s in {j['_src'] for j in jobs}}))
     if not jobs:
         fail("no jobs survived filtering")
+    pulled_by_pass = {}
+    for j in raw:
+        if j.get("pass"):
+            pulled_by_pass[j["pass"]] = pulled_by_pass.get(j["pass"], 0) + 1
+    for p in sorted(pulled_by_pass):
+        print(f"usajobs pass {p}: pulled {pulled_by_pass[p]} unique, kept {sum(1 for j in jobs if j['_pass'] == p)}")
     for j in jobs:
         j.pop("_src")
+        j.pop("_pass")
     out = ROOT / "site" / "jobs.json"
     out.write_text(json.dumps({"generated": datetime.now(timezone.utc).isoformat(timespec="minutes"),
                                "count": len(jobs), "jobs": jobs}, separators=(",", ":"), ensure_ascii=False))

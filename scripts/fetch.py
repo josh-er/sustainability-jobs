@@ -215,8 +215,17 @@ FETCHERS = {"greenhouse": fetch_greenhouse, "lever": fetch_lever, "ashby": fetch
 
 # ---------- USAJobs ----------
 
-USAJOBS_TERMS = ["sustainability", "ESG", "climate", "carbon", "environmental",
-                 "energy efficiency", "conservation", "renewable energy"]
+# Pass A: occupational series that fit environmental / natural-resource / sustainability work
+# (codes checked against https://data.usajobs.gov/api/codelist/occupationalseries).
+USAJOBS_SERIES_A = {
+    "0028": "Environmental Protection Specialist", "0029": "Environmental Protection Assistant",
+    "0401": "General Natural Resources Management and Biological Sciences", "0408": "Ecology",
+    "0460": "Forestry", "0457": "Soil Conservation", "1301": "General Physical Science"}
+# Pass B: general program series, only combined with a sustainability keyword.
+USAJOBS_SERIES_B = {"0343": "Management and Program Analysis", "0301": "Miscellaneous Administration and Program"}
+USAJOBS_KEYWORDS_B = ["sustainability", "environmental", "climate", "energy"]
+USAJOBS_SCOPES = {"dc": {"LocationName": "Washington, District of Columbia", "Radius": "40"},
+                  "remote": {"RemoteIndicator": "True"}}
 
 
 def usajobs_configured():
@@ -224,31 +233,44 @@ def usajobs_configured():
 
 
 def fetch_usajobs(log=print):
-    """One pass per day (23h cache). Searches DC area and remote for each term."""
+    """One run per day (23h cache). Pass A: series x (DC area, remote). Pass B: program series x
+    keyword x (DC area, remote). 500 results per page, all pages. De-duplicated by PositionURI."""
     headers = {"Host": "data.usajobs.gov", "User-Agent": os.environ["USAJOBS_EMAIL"],
                "Authorization-Key": os.environ["USAJOBS_API_KEY"]}
     seen, out = set(), []
-    for term in USAJOBS_TERMS:
-        for scope in ({"LocationName": "Washington, District of Columbia", "Radius": "40"},
-                      {"RemoteIndicator": "True"}):
-            for page in (1, 2):
-                q = {"Keyword": term, "DatePosted": "60", "ResultsPerPage": "500",
-                     "Page": str(page), **scope}
-                data = get_json("https://data.usajobs.gov/api/search?" + urllib.parse.urlencode(q),
-                                headers, ttl=23 * 3600)
-                res = data["SearchResult"]
+
+    def query(label, base):
+        raw = new = 0
+        for scope, extra in USAJOBS_SCOPES.items():
+            page = 1
+            while True:
+                q = {"DatePosted": "60", "ResultsPerPage": "500", "Page": str(page), **base, **extra}
+                res = get_json("https://data.usajobs.gov/api/search?" + urllib.parse.urlencode(q),
+                               headers, ttl=23 * 3600)["SearchResult"]
                 items = res.get("SearchResultItems") or []
                 for it in items:
                     m = it["MatchedObjectDescriptor"]
-                    if it.get("MatchedObjectId") in seen:
+                    raw += 1
+                    if m.get("PositionURI") in seen:
                         continue
-                    seen.add(it.get("MatchedObjectId"))
+                    seen.add(m.get("PositionURI"))
                     if not out:
                         log("usajobs: raw fields: " + ", ".join(sorted(m)))
                         log("usajobs: raw Details fields: " + ", ".join(sorted((m.get("UserArea") or {}).get("Details") or {})))
-                    out.append(_usajob(m))
-                if len(items) < 500:
+                    job = _usajob(m)
+                    job["pass"] = label.split()[0]
+                    out.append(job)
+                    new += 1
+                if len(items) < 500 or page * 500 >= int(res.get("SearchResultCountAll") or 0):
                     break
+                page += 1
+        log(f"usajobs [{label}]: {raw} results, {new} new after de-dup")
+
+    for code, name in USAJOBS_SERIES_A.items():
+        query(f"A {code} {name}", {"JobCategoryCode": code})
+    for code, name in USAJOBS_SERIES_B.items():
+        for kw in USAJOBS_KEYWORDS_B:
+            query(f"B {code} + {kw}", {"JobCategoryCode": code, "Keyword": kw})
     return out
 
 
