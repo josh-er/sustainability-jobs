@@ -100,6 +100,7 @@ def main():
     cutoff = (today - timedelta(days=MAX_AGE_DAYS)).isoformat()
     prev = previous_added()
     reasons, kept = {}, []
+    usa_dropped = []
     for j in raw:
         if not j["url"] or not j["title"]:
             continue
@@ -108,6 +109,8 @@ def main():
             continue
         ok, res = score.evaluate(j, kw)
         if not ok:
+            if j["ats"] == "usajobs":
+                usa_dropped.append(f'{res["reason"][:30]} | {j["title"][:60]} | {j["loc"][:40]} | remote={j["remote"]}')
             reasons[res["reason"].split(";")[0][:28]] = reasons.get(res["reason"].split(";")[0][:28], 0) + 1
             continue
         loc = j["loc"]
@@ -141,6 +144,8 @@ def main():
         jobs.append(j)
     jobs.sort(key=lambda j: (j["posted"], j["score"]), reverse=True)
 
+    for line in usa_dropped[:40]:
+        print("  usajobs dropped:", line)
     print(f"dropped: {dict(sorted(reasons.items(), key=lambda kv: -kv[1]))}")
     print(f"kept {len(jobs)} jobs: " + str({s: sum(1 for j in jobs if j['_src'] == s) for s in {j['_src'] for j in jobs}}))
     if not jobs:
