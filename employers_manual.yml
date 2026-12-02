@@ -222,9 +222,9 @@ employers:
   url: https://www.wri.org/careers
 - name: World Wildlife Fund
   type: Nonprofit
-  system: iCIMS
+  system: SmartRecruiters
   group: other
-  url: https://www.worldwildlife.org/careers
+  url: https://jobs.smartrecruiters.com/WorldWildlifeFundInc1
 - name: AECOM
   type: Consultancy
   system: unknown
