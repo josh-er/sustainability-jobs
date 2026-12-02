@@ -336,7 +336,7 @@ Persefoni is on Greenhouse by page evidence but its board slug returned 404, so 
 | sweetgreen | Food and beverage | Greenhouse | https://careers.sweetgreen.com | Greenhouse feed (70 jobs) |
 | CAVA | Food and beverage | unknown | https://cava.com/careers | places page (Corporations) |
 | Chipotle | Food and beverage | Radancy / TalentBrew | https://jobs.chipotle.com/ | over 1,000 job URLs: waiting for user decision |
-| L'Oreal | Beauty | Radancy / TalentBrew | https://careers.loreal.com/en | over 1,000 job URLs: waiting for user decision |
+| L'Oreal | Beauty | Radancy / TalentBrew | https://careers.loreal.com/en | sitemap source (added by the user's decision, 1,494 URLs) |
 | Estee Lauder Companies | Beauty | unknown | https://www.elcompanies.com/en/careers | places page (Corporations) |
 | Coty | Beauty | SAP SuccessFactors | https://careers.coty.com/ | places page (Corporations) |
 | Sephora | Beauty | unknown | https://www.sephora.com/beauty/careers | places page (Corporations) |

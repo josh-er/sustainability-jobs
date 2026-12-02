@@ -72,3 +72,4 @@ sitemap:
   - {name: Mastercard, sitemap: "https://careers.mastercard.com/us/en/sitemap.xml", job_url: '/job/'}
   - {name: Greystar, sitemap: "https://jobs.greystar.com/sitemap.xml", job_url: '/job/'}
   - {name: Normative (Greenly), sitemap: "https://careers.greenly.earth/sitemap.xml", job_url: '/jobs/\d+'}
+  - {name: "L'Oreal", sitemap: "https://careers.loreal.com/sitemap.xml", job_url: '/job/'}
