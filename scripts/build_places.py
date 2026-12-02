@@ -14,6 +14,8 @@ GROUPS = [
     ("government", "City and county governments", "Local and regional governments and agencies."),
     ("universities_utilities", "Universities and utilities", None),
     ("other", "Other employers", "Own careers pages and systems this site does not read."),
+    ("corporations", "Corporations", "Larger companies and organizations (consumer goods, food and beverage, beauty, fashion and retail, "
+     "philanthropy and think tanks, finance, real estate, hospitality, tech). A system shown as unknown means the careers page could not be read."),
 ]
 norm = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
 
@@ -33,8 +35,8 @@ def render():
         items = sorted((r for r in rows if r["group"] == key), key=lambda r: r["name"].lower())
         if not items:
             continue
-        body.append(f'<section class="place-group" aria-labelledby="g-{key}"><h2 id="g-{key}">{esc(title)} '
-                    f'<span class="place-count">{len(items)}</span></h2>')
+        body.append(f'<section class="place-group"><details><summary><h2 id="g-{key}">{esc(title)} '
+                    f'<span class="place-count">{len(items)}</span></h2></summary>')
         if note:
             body.append(f'<p class="place-note">{esc(note)}</p>')
         body.append('<ul class="place-list">')
@@ -45,7 +47,7 @@ def render():
                 f'<li class="place"><a class="place-name" href="{esc(r["url"], quote=True)}" target="_blank" '
                 f'rel="noopener noreferrer">{esc(r["name"])}<span class="sr-only"> (opens in a new tab)</span></a>'
                 f'<span class="meta"><span>{esc(r["type"])}</span><span>{label}</span></span></li>')
-        body.append("</ul></section>")
+        body.append("</ul></details></section>")
     return f"""<!doctype html>
 <html lang="en">
 <head>

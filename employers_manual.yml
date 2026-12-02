@@ -2,7 +2,7 @@
 # (progress.md, Appendix A), minus every employer the pipeline now pulls (Greenhouse, Lever, Ashby and
 # the sitemap + JSON-LD source). Shown on the "More places to look" page (site/places.html).
 # system: "unknown" where the census evidence was weak or the page blocked automated access.
-# group: workday | government | universities_utilities | other
+# group: workday | government | universities_utilities | other | corporations
 # scripts/build_places.py also hides any entry whose name appears in companies.yml.
 employers:
 - name: ACEEE
@@ -420,3 +420,618 @@ employers:
   system: unknown
   group: universities_utilities
   url: https://www.washingtongas.com/about-us/careers
+- name: Colgate-Palmolive
+  type: Consumer goods
+  system: SAP SuccessFactors
+  group: corporations
+  url: https://jobs.colgate.com/
+- name: The Clorox Company
+  type: Consumer goods
+  system: Workday
+  group: corporations
+  url: https://wd1.myworkdaysite.com/en-US/recruiting/clorox/Clorox
+- name: Kimberly-Clark
+  type: Consumer goods
+  system: unknown
+  group: corporations
+  url: https://www.kimberly-clark.com/en-us/careers
+- name: Church & Dwight
+  type: Consumer goods
+  system: Workday
+  group: corporations
+  url: https://churchdwight.wd1.myworkdayjobs.com/chdcareers
+- name: Seventh Generation
+  type: Consumer goods
+  system: unknown
+  group: corporations
+  url: https://www.seventhgeneration.com/company
+- name: SC Johnson
+  type: Consumer goods
+  system: unknown
+  group: corporations
+  url: https://www.scjohnson.com/en/careers
+- name: Reckitt
+  type: Consumer goods
+  system: SAP SuccessFactors
+  group: corporations
+  url: https://careers.reckitt.com/
+- name: Nestle
+  type: Food and beverage
+  system: unknown
+  group: corporations
+  url: https://www.nestle.com/jobs
+- name: Danone North America
+  type: Food and beverage
+  system: unknown
+  group: corporations
+  url: https://careers.danone.com/en-global/home.html
+- name: General Mills
+  type: Food and beverage
+  system: Workday
+  group: corporations
+  url: https://genmills.wd1.myworkdayjobs.com/GMI_External_Careers
+- name: Kellanova
+  type: Food and beverage
+  system: unknown
+  group: corporations
+  url: https://careers.kellanova.com/
+- name: Mondelez International
+  type: Food and beverage
+  system: unknown
+  group: corporations
+  url: https://www.mondelezinternational.com/careers/
+- name: The Hershey Company
+  type: Food and beverage
+  system: SAP SuccessFactors
+  group: corporations
+  url: https://www.thehersheycompany.com/en_us/careers.html
+- name: Kraft Heinz
+  type: Food and beverage
+  system: unknown
+  group: corporations
+  url: https://careers.kraftheinzcompany.com/
+- name: PepsiCo
+  type: Food and beverage
+  system: iCIMS
+  group: corporations
+  url: https://www.pepsicojobs.com/main/
+- name: The Coca-Cola Company
+  type: Food and beverage
+  system: unknown
+  group: corporations
+  url: https://www.coca-colacompany.com/careers
+- name: Tyson Foods
+  type: Food and beverage
+  system: Workday
+  group: corporations
+  url: https://tysonfoods.wd5.myworkdayjobs.com/TSN
+- name: McCormick
+  type: Food and beverage
+  system: SAP SuccessFactors
+  group: corporations
+  url: https://careers.mccormick.com/?locale=en_US
+- name: Simple Mills
+  type: Food and beverage
+  system: Workable
+  group: corporations
+  url: https://apply.workable.com/simple-mills-9/?lng=en
+- name: Chobani
+  type: Food and beverage
+  system: unknown
+  group: corporations
+  url: https://chobani.com/pages/careers
+- name: Beyond Meat
+  type: Food and beverage
+  system: unknown
+  group: corporations
+  url: https://www.beyondmeat.com/
+- name: Ben & Jerry's
+  type: Food and beverage
+  system: unknown
+  group: corporations
+  url: https://www.benandjerrys.com/about-us/careers
+- name: Starbucks
+  type: Food and beverage
+  system: Eightfold
+  group: corporations
+  url: https://careers.starbucks.com
+- name: CAVA
+  type: Food and beverage
+  system: unknown
+  group: corporations
+  url: https://cava.com/careers
+- name: Chipotle
+  type: Food and beverage
+  system: Radancy / TalentBrew
+  group: corporations
+  url: https://jobs.chipotle.com/
+- name: L'Oreal
+  type: Beauty
+  system: Radancy / TalentBrew
+  group: corporations
+  url: https://careers.loreal.com/en
+- name: Estee Lauder Companies
+  type: Beauty
+  system: unknown
+  group: corporations
+  url: https://www.elcompanies.com/en/careers
+- name: Coty
+  type: Beauty
+  system: SAP SuccessFactors
+  group: corporations
+  url: https://careers.coty.com/
+- name: Sephora
+  type: Beauty
+  system: unknown
+  group: corporations
+  url: https://www.sephora.com/beauty/careers
+- name: Ulta Beauty
+  type: Beauty
+  system: iCIMS
+  group: corporations
+  url: https://careers.ulta.com/careers/
+- name: e.l.f. Beauty
+  type: Beauty
+  system: unknown
+  group: corporations
+  url: https://www.elfbeauty.com/work-with-us
+- name: Warby Parker
+  type: Fashion and retail
+  system: unknown
+  group: corporations
+  url: https://www.warbyparker.com/careers
+- name: Patagonia
+  type: Fashion and retail
+  system: unknown
+  group: corporations
+  url: https://www.patagonia.com/careers/
+- name: Levi Strauss & Co.
+  type: Fashion and retail
+  system: unknown
+  group: corporations
+  url: https://www.levistrauss.com/
+- name: Nike
+  type: Fashion and retail
+  system: Workday
+  group: corporations
+  url: https://nike.wd1.myworkdayjobs.com/nke
+- name: VF Corporation
+  type: Fashion and retail
+  system: Workday
+  group: corporations
+  url: https://vfc.wd5.myworkdayjobs.com/vfc_careers
+- name: Ralph Lauren
+  type: Fashion and retail
+  system: unknown
+  group: corporations
+  url: https://corporate.ralphlauren.com/careers
+- name: Gap Inc.
+  type: Fashion and retail
+  system: unknown
+  group: corporations
+  url: https://www.gapinc.com/en-us/careers
+- name: Target
+  type: Fashion and retail
+  system: Workday
+  group: corporations
+  url: https://target.wd5.myworkdayjobs.com/targetcareers
+- name: Walmart
+  type: Fashion and retail
+  system: unknown
+  group: corporations
+  url: https://careers.walmart.com/us/en/home
+- name: The Home Depot
+  type: Fashion and retail
+  system: unknown
+  group: corporations
+  url: https://careers.homedepot.com/
+- name: IKEA US
+  type: Fashion and retail
+  system: unknown
+  group: corporations
+  url: https://jobs.ikea.com/en/
+- name: Allbirds
+  type: Fashion and retail
+  system: unknown
+  group: corporations
+  url: https://www.allbirds.com/pages/careers
+- name: Kroger
+  type: Fashion and retail
+  system: Oracle Cloud HCM
+  group: corporations
+  url: https://www.krogerfamilycareers.com/en/sites/CX_2001
+- name: lululemon
+  type: Fashion and retail
+  system: unknown
+  group: corporations
+  url: https://corporate.lululemon.com/careers
+- name: Under Armour
+  type: Fashion and retail
+  system: SAP SuccessFactors
+  group: corporations
+  url: https://careers.underarmour.com/
+- name: Milken Institute
+  type: Philanthropy and think tanks
+  system: ADP
+  group: corporations
+  url: https://milkeninstitute.org/about/careers
+- name: Brookings Institution
+  type: Philanthropy and think tanks
+  system: iCIMS
+  group: corporations
+  url: https://www.brookings.edu/careers/
+- name: Urban Institute
+  type: Philanthropy and think tanks
+  system: Workday
+  group: corporations
+  url: https://urban.wd115.myworkdayjobs.com/Urban-Careers
+- name: Rockefeller Foundation
+  type: Philanthropy and think tanks
+  system: ADP
+  group: corporations
+  url: https://www.rockefellerfoundation.org/about-us/careers/
+- name: Ford Foundation
+  type: Philanthropy and think tanks
+  system: Workday
+  group: corporations
+  url: https://fordfoundation.wd1.myworkdayjobs.com/FordFoundationCareerPage
+- name: Gates Foundation
+  type: Philanthropy and think tanks
+  system: Workday
+  group: corporations
+  url: https://gatesfoundation.wd1.myworkdayjobs.com/Gates
+- name: MacArthur Foundation
+  type: Philanthropy and think tanks
+  system: unknown
+  group: corporations
+  url: https://www.macfound.org/
+- name: Hewlett Foundation
+  type: Philanthropy and think tanks
+  system: unknown
+  group: corporations
+  url: https://hewlett.org/careers/
+- name: Walton Family Foundation
+  type: Philanthropy and think tanks
+  system: unknown
+  group: corporations
+  url: https://www.waltonfamilyfoundation.org/careers
+- name: Schmidt Sciences
+  type: Philanthropy and think tanks
+  system: unknown
+  group: corporations
+  url: https://www.schmidtsciences.org/careers/
+- name: Aspen Institute
+  type: Philanthropy and think tanks
+  system: unknown
+  group: corporations
+  url: https://www.aspeninstitute.org/careers/
+- name: Carnegie Endowment
+  type: Philanthropy and think tanks
+  system: unknown
+  group: corporations
+  url: https://carnegieendowment.org/employment-opportunities-at-the-carnegie-endowment-for-international-peace
+- name: CSIS
+  type: Philanthropy and think tanks
+  system: unknown
+  group: corporations
+  url: https://www.csis.org/about/careers-culture
+- name: Atlantic Council
+  type: Philanthropy and think tanks
+  system: unknown
+  group: corporations
+  url: https://www.atlanticcouncil.org/careers/
+- name: Wilson Center
+  type: Philanthropy and think tanks
+  system: unknown
+  group: corporations
+  url: https://www.wilsoncenter.org/
+- name: RAND
+  type: Philanthropy and think tanks
+  system: unknown
+  group: corporations
+  url: https://www.rand.org/jobs.html
+- name: Niskanen Center
+  type: Philanthropy and think tanks
+  system: unknown
+  group: corporations
+  url: https://www.niskanencenter.org/careers/
+- name: Third Way
+  type: Philanthropy and think tanks
+  system: Recruitee
+  group: corporations
+  url: https://www.thirdway.org/careers
+- name: Energy Foundation
+  type: Philanthropy and think tanks
+  system: Paylocity
+  group: corporations
+  url: https://www.ef.org/about-us/careers/
+- name: ClimateWorks Foundation
+  type: Philanthropy and think tanks
+  system: Workable
+  group: corporations
+  url: https://www.climateworks.org/careers/
+- name: Climate Policy Initiative
+  type: Philanthropy and think tanks
+  system: unknown
+  group: corporations
+  url: https://www.climatepolicyinitiative.org/about-cpi/careers/
+- name: Inter-American Development Bank
+  type: Philanthropy and think tanks
+  system: unknown
+  group: corporations
+  url: https://www.iadb.org/
+- name: JPMorgan Chase
+  type: Finance
+  system: Oracle Cloud HCM
+  group: corporations
+  url: https://www.jpmorganchase.com/careers?redirect=careers_jpm
+- name: Citi
+  type: Finance
+  system: Radancy / TalentBrew
+  group: corporations
+  url: https://jobs.citi.com/
+- name: Bank of America
+  type: Finance
+  system: Avature
+  group: corporations
+  url: https://careers.bankofamerica.com/en-us
+- name: Wells Fargo
+  type: Finance
+  system: unknown
+  group: corporations
+  url: https://www.wellsfargojobs.com/
+- name: Goldman Sachs
+  type: Finance
+  system: unknown
+  group: corporations
+  url: https://www.goldmansachs.com/careers/
+- name: Morgan Stanley
+  type: Finance
+  system: unknown
+  group: corporations
+  url: https://www.morganstanley.com/careers
+- name: Fannie Mae
+  type: Finance
+  system: unknown
+  group: corporations
+  url: https://www.fanniemae.com/careers
+- name: Capital One
+  type: Finance
+  system: Radancy / TalentBrew
+  group: corporations
+  url: https://www.capitalonecareers.com/
+- name: TIAA
+  type: Finance
+  system: Workday
+  group: corporations
+  url: https://tiaa.wd1.myworkdayjobs.com/en-US/Search
+- name: The Carlyle Group
+  type: Finance
+  system: unknown
+  group: corporations
+  url: https://www.carlyle.com/careers
+- name: MSCI
+  type: Finance
+  system: iCIMS
+  group: corporations
+  url: https://careers.msci.com/
+- name: S&P Global
+  type: Finance
+  system: iCIMS
+  group: corporations
+  url: https://careers.spglobal.com/jobs?
+- name: Vanguard
+  type: Finance
+  system: unknown
+  group: corporations
+  url: https://www.vanguardjobs.com/
+- name: Prudential Financial
+  type: Finance
+  system: unknown
+  group: corporations
+  url: https://www.prudential.com/careers
+- name: Swiss Re
+  type: Finance
+  system: SAP SuccessFactors
+  group: corporations
+  url: https://www.swissre.com/careers.html
+- name: Visa
+  type: Finance
+  system: Workday
+  group: corporations
+  url: https://visa.wd5.myworkdayjobs.com/Visa
+- name: Amalgamated Bank
+  type: Finance
+  system: ADP
+  group: corporations
+  url: https://www.amalgamatedbank.com/careers
+- name: CBRE
+  type: Real estate
+  system: unknown
+  group: corporations
+  url: https://www.cbre.com/careers
+- name: JLL
+  type: Real estate
+  system: Workday
+  group: corporations
+  url: https://jll.wd1.myworkdayjobs.com/jllcareers
+- name: Cushman & Wakefield
+  type: Real estate
+  system: Workday
+  group: corporations
+  url: https://cw.wd1.myworkdayjobs.com/External
+- name: Brookfield
+  type: Real estate
+  system: unknown
+  group: corporations
+  url: https://www.brookfield.com/careers/life-at-brookfield
+- name: Hines
+  type: Real estate
+  system: unknown
+  group: corporations
+  url: https://www.hines.com/careers
+- name: BXP
+  type: Real estate
+  system: unknown
+  group: corporations
+  url: https://www.bxp.com/
+- name: JBG SMITH
+  type: Real estate
+  system: unknown
+  group: corporations
+  url: https://www.jbgsmith.com/careers
+- name: Prologis
+  type: Real estate
+  system: unknown
+  group: corporations
+  url: https://www.prologis.com/careers
+- name: Federal Realty
+  type: Real estate
+  system: iCIMS
+  group: corporations
+  url: https://www.federalrealty.com/about/careers/
+- name: Elme Communities
+  type: Real estate
+  system: unknown
+  group: corporations
+  url: https://www.elmecommunities.com/careers
+- name: Marriott International
+  type: Hospitality
+  system: Oracle Cloud HCM
+  group: corporations
+  url: https://careers.marriott.com/
+- name: Hilton
+  type: Hospitality
+  system: Oracle Cloud HCM
+  group: corporations
+  url: https://jobs.hilton.com/
+- name: Hyatt
+  type: Hospitality
+  system: unknown
+  group: corporations
+  url: https://careers.hyatt.com/
+- name: IHG Hotels & Resorts
+  type: Hospitality
+  system: unknown
+  group: corporations
+  url: https://careers.ihg.com/
+- name: Host Hotels & Resorts
+  type: Hospitality
+  system: unknown
+  group: corporations
+  url: https://www.hosthotels.com/careers
+- name: Choice Hotels
+  type: Hospitality
+  system: Workday
+  group: corporations
+  url: https://choicehotels.wd5.myworkdayjobs.com/HotelExternal
+- name: Sodexo
+  type: Hospitality
+  system: Avature
+  group: corporations
+  url: https://us.sodexo.com/careers
+- name: Aramark
+  type: Hospitality
+  system: unknown
+  group: corporations
+  url: https://careers.aramark.com/
+- name: Microsoft
+  type: Tech
+  system: unknown
+  group: corporations
+  url: https://careers.microsoft.com/v2/global/en/home.html
+- name: Google
+  type: Tech
+  system: unknown
+  group: corporations
+  url: https://www.google.com/about/careers/applications/
+- name: Apple
+  type: Tech
+  system: unknown
+  group: corporations
+  url: https://www.apple.com/careers/us/
+- name: Salesforce
+  type: Tech
+  system: unknown
+  group: corporations
+  url: https://www.salesforce.com/company/careers/?bc=DB
+- name: Meta
+  type: Tech
+  system: unknown
+  group: corporations
+  url: https://www.metacareers.com/
+- name: IBM
+  type: Tech
+  system: unknown
+  group: corporations
+  url: https://www.ibm.com/careers
+- name: Intel
+  type: Tech
+  system: unknown
+  group: corporations
+  url: https://jobs.intel.com/
+- name: Dell Technologies
+  type: Tech
+  system: Oracle Cloud HCM
+  group: corporations
+  url: https://enterpriseplatform.dell.com/hcmUI/CandidateExperience/en/sites/careers
+- name: HP Inc.
+  type: Tech
+  system: unknown
+  group: corporations
+  url: https://careers.hp.com/
+- name: Cisco
+  type: Tech
+  system: Phenom
+  group: corporations
+  url: https://careers.cisco.com/global/en
+- name: ServiceNow
+  type: Tech
+  system: Avature
+  group: corporations
+  url: https://careers.servicenow.com/
+- name: Schneider Electric
+  type: Tech
+  system: unknown
+  group: corporations
+  url: https://www.se.com/ww/en/about-us/careers/overview/
+- name: Siemens
+  type: Tech
+  system: unknown
+  group: corporations
+  url: https://www.siemens.com/en-us/company/jobs/
+- name: Twilio
+  type: Tech
+  system: Eightfold
+  group: corporations
+  url: https://jobs.twilio.com/careers
+- name: Zillow
+  type: Tech
+  system: Workday
+  group: corporations
+  url: https://zillow.wd5.myworkdayjobs.com/Zillow_Group_External
+- name: Workiva
+  type: Tech
+  system: unknown
+  group: corporations
+  url: https://www.workiva.com/careers
+- name: Persefoni
+  type: Tech
+  system: Greenhouse
+  group: corporations
+  url: https://www.persefoni.com/company/careers
+- name: Pachama
+  type: Tech
+  system: unknown
+  group: corporations
+  url: https://relae.co/
+- name: Ecovadis
+  type: Tech
+  system: SmartRecruiters
+  group: corporations
+  url: https://ecovadis.com/careers/
+- name: Adobe
+  type: Tech
+  system: Phenom
+  group: corporations
+  url: https://careers.adobe.com/us/en

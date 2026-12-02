@@ -7,12 +7,18 @@ How things work and how to operate them: `README.md`. All tuning: `keywords.yml`
 (hand-added) and `boards.json` (weekly discovery, do not edit).
 
 ## 1. Current state (as of 2026-11-29)
-- Live site: https://josh-er.github.io/sustainability-jobs/ (more places to look: .../places.html, 83 employers).
+- Live site: https://josh-er.github.io/sustainability-jobs/ (more places to look: .../places.html, 206 employers in 5 collapsible groups, incl. 123 Corporations).
 - Jobs shown: **19** (run 46301436350, hand-started, 9m20s, success). Source mix: Greenhouse 8, Lever 3, Ashby 3, USAJobs 4, sitemap 1 (ICF).
 - Pulled by that run: Greenhouse 1,350, Lever 3,841, Ashby 283, USAJobs 44 (pass A 29, pass B 15), sitemap 970
   (ICF 344, TNC 73, Dewberry 519, NRDC 22, Cadmus 19). 40 feed boards, 0 errored.
 - Scheduled runs: the weekly discovery ran on its own schedule on 2026-11-29 (17:10 UTC, about 8.5 hours late) and
   succeeded. The first scheduled *daily* run (10:17 UTC) is still unobserved: it did not fire on 2026-11-29. Check the Actions tab on 2026-11-30.
+- **Corporations census, local and NOT pushed (2026-12-02):** 148 employers (Appendix C). Added to feeds: Greenhouse 9, Ashby 2, Lever 0.
+  Added to the sitemap source: 14 (Unilever, P&G us/en, Conagra, Oatly, Mars us/en, KDP, PVH us/en, BlackRock, State Street, Freddie Mac, Moody's,
+  Mastercard, Greystar, Normative/Greenly). 123 on the places page under "Corporations". A local full run found 0 kept jobs from any of them
+  (location rule, level, engineer/sales titles); some Radancy sites (Moody's, Greystar) give no location in JSON-LD, so those postings are logged as
+  "location unknown" and hidden. Not added, over 1,000 job URLs, waiting for the user: Chipotle 8,372; L'Oreal 1,494; Citi 3,019; Capital One 1,917;
+  Marriott 29,174; Cisco 1,355.
 - Local, committed and NOT pushed: the 180-day age limit (commits raising 60 -> 120 -> 180 days),
   plus this file. At 120 days it added 2 jobs (Winrock International Technical Lead, Sustainability Services, Remote (US), posted 2026-09-16;
   Entrata Product Manager, Utilities - Sustainability, Remote (US), posted 2026-09-14). Push needs the user's approval.
@@ -258,6 +264,163 @@ SmartRecruiters, PeopleAdmin, SAP SuccessFactors and the two own-portal sites (W
 | Dominion Energy | Utility | SAP SuccessFactors | https://careers.dominionenergy.com/ |
 | Pepco / Exelon | Utility | iCIMS | https://jobs.exeloncorp.com/careers-home/ |
 | Washington Gas / WGL (AltaGas) | Utility | Custom / embedded (not identified) | https://www.washingtongas.com/about-us/careers |
+
+## Appendix C: census of 148 corporations (added 2026-12-01)
+Larger companies and organizations that may post sustainability roles remote in the US or in DC, Arlington or Alexandria. Method: careers page found by URL guess, system from the final URL, redirect or links on the page (Workday identified from the URL domain only, never requested; LinkedIn never fetched; robots.txt read first; 1 request per second per host; stop on first 429, which happened only on SC Johnson). Pages whose robots.txt could not be read (HTTP 403 from the site's bot filter) were not fetched: system "unknown", URL unverified.
+Greenhouse boards confirmed with a live request to boards-api.greenhouse.io (board name matches the employer); 7 of the 9 had no readable careers page evidence and were found by board-name probe (sweetgreen, Everlane, Bozzuto, Airbnb, Stripe, Cloudflare, Datadog). Sitemap source: robots allows, JobPosting JSON-LD on sampled pages, 1,000 job URLs or fewer.
+Counts by system: unknown 69; Workday 16; Greenhouse 10; Radancy / TalentBrew 9; Phenom 9; SAP SuccessFactors 7; iCIMS 6; Oracle Cloud HCM 5; ADP 3; Avature 3; Workable 2; Teamtailor 2; Ashby 2; Eightfold 2; Recruitee 1; Paylocity 1; SmartRecruiters 1.
+Persefoni is on Greenhouse by page evidence but its board slug returned 404, so it is on the places page. Over 1,000 job URLs, NOT added, waiting for the user: Chipotle 8,372; L'Oreal 1,494; Citi 3,019; Capital One 1,917; Marriott International 29,174; Cisco 1,355.
+
+| Employer | Type | System | Careers URL | Where it goes |
+|---|---|---|---|---|
+| Unilever | Consumer goods | Radancy / TalentBrew | https://careers.unilever.com/en | sitemap source |
+| Procter & Gamble | Consumer goods | Phenom | https://www.pgcareers.com/us/en | sitemap source |
+| Colgate-Palmolive | Consumer goods | SAP SuccessFactors | https://jobs.colgate.com/ | places page (Corporations) |
+| The Clorox Company | Consumer goods | Workday | https://wd1.myworkdaysite.com/en-US/recruiting/clorox/Clorox | places page (Corporations) |
+| Kimberly-Clark | Consumer goods | unknown | https://www.kimberly-clark.com/en-us/careers | places page (Corporations) |
+| Church & Dwight | Consumer goods | Workday | https://churchdwight.wd1.myworkdayjobs.com/chdcareers | places page (Corporations) |
+| Seventh Generation | Consumer goods | unknown | https://www.seventhgeneration.com/company | places page (Corporations) |
+| SC Johnson | Consumer goods | unknown | https://www.scjohnson.com/en/careers | places page (Corporations) |
+| Reckitt | Consumer goods | SAP SuccessFactors | https://careers.reckitt.com/ | places page (Corporations) |
+| The Honest Company | Consumer goods | Greenhouse | https://honest.com/pages/careers | Greenhouse feed (9 jobs) |
+| Nestle | Food and beverage | unknown | https://www.nestle.com/jobs | places page (Corporations) |
+| Danone North America | Food and beverage | unknown | https://careers.danone.com/en-global/home.html | places page (Corporations) |
+| General Mills | Food and beverage | Workday | https://genmills.wd1.myworkdayjobs.com/GMI_External_Careers | places page (Corporations) |
+| Kellanova | Food and beverage | unknown | https://careers.kellanova.com/ | places page (Corporations) |
+| Mondelez International | Food and beverage | unknown | https://www.mondelezinternational.com/careers/ | places page (Corporations) |
+| The Hershey Company | Food and beverage | SAP SuccessFactors | https://www.thehersheycompany.com/en_us/careers.html | places page (Corporations) |
+| Conagra Brands | Food and beverage | Phenom | https://careers.conagrabrands.com/us/en | sitemap source |
+| Kraft Heinz | Food and beverage | unknown | https://careers.kraftheinzcompany.com/ | places page (Corporations) |
+| PepsiCo | Food and beverage | iCIMS | https://www.pepsicojobs.com/main/ | places page (Corporations) |
+| The Coca-Cola Company | Food and beverage | unknown | https://www.coca-colacompany.com/careers | places page (Corporations) |
+| Tyson Foods | Food and beverage | Workday | https://tysonfoods.wd5.myworkdayjobs.com/TSN | places page (Corporations) |
+| McCormick | Food and beverage | SAP SuccessFactors | https://careers.mccormick.com/?locale=en_US | places page (Corporations) |
+| Simple Mills | Food and beverage | Workable | https://apply.workable.com/simple-mills-9/?lng=en | places page (Corporations) |
+| Chobani | Food and beverage | unknown | https://chobani.com/pages/careers | places page (Corporations) |
+| Oatly | Food and beverage | Teamtailor | https://careers.oatly.com/ | sitemap source |
+| Beyond Meat | Food and beverage | unknown | https://www.beyondmeat.com/ | places page (Corporations) |
+| Impossible Foods | Food and beverage | Ashby | https://impossiblefoods.com/careers | Ashby feed (0 jobs) |
+| Ben & Jerry's | Food and beverage | unknown | https://www.benandjerrys.com/about-us/careers | places page (Corporations) |
+| Mars | Food and beverage | Phenom | https://careers.mars.com/us/en | sitemap source |
+| Starbucks | Food and beverage | Eightfold | https://careers.starbucks.com | places page (Corporations) |
+| Keurig Dr Pepper | Food and beverage | Radancy / TalentBrew | https://careers.keurigdrpepper.com/en | sitemap source |
+| sweetgreen | Food and beverage | Greenhouse | https://careers.sweetgreen.com | Greenhouse feed (70 jobs) |
+| CAVA | Food and beverage | unknown | https://cava.com/careers | places page (Corporations) |
+| Chipotle | Food and beverage | Radancy / TalentBrew | https://jobs.chipotle.com/ | over 1,000 job URLs: waiting for user decision |
+| L'Oreal | Beauty | Radancy / TalentBrew | https://careers.loreal.com/en | over 1,000 job URLs: waiting for user decision |
+| Estee Lauder Companies | Beauty | unknown | https://www.elcompanies.com/en/careers | places page (Corporations) |
+| Coty | Beauty | SAP SuccessFactors | https://careers.coty.com/ | places page (Corporations) |
+| Sephora | Beauty | unknown | https://www.sephora.com/beauty/careers | places page (Corporations) |
+| Ulta Beauty | Beauty | iCIMS | https://careers.ulta.com/careers/ | places page (Corporations) |
+| e.l.f. Beauty | Beauty | unknown | https://www.elfbeauty.com/work-with-us | places page (Corporations) |
+| Warby Parker | Fashion and retail | unknown | https://www.warbyparker.com/careers | places page (Corporations) |
+| Patagonia | Fashion and retail | unknown | https://www.patagonia.com/careers/ | places page (Corporations) |
+| Levi Strauss & Co. | Fashion and retail | unknown | https://www.levistrauss.com/ | places page (Corporations) |
+| Nike | Fashion and retail | Workday | https://nike.wd1.myworkdayjobs.com/nke | places page (Corporations) |
+| VF Corporation | Fashion and retail | Workday | https://vfc.wd5.myworkdayjobs.com/vfc_careers | places page (Corporations) |
+| PVH | Fashion and retail | Phenom | https://careers.pvh.com/us/en | sitemap source |
+| Ralph Lauren | Fashion and retail | unknown | https://corporate.ralphlauren.com/careers | places page (Corporations) |
+| Gap Inc. | Fashion and retail | unknown | https://www.gapinc.com/en-us/careers | places page (Corporations) |
+| Target | Fashion and retail | Workday | https://target.wd5.myworkdayjobs.com/targetcareers | places page (Corporations) |
+| Walmart | Fashion and retail | unknown | https://careers.walmart.com/us/en/home | places page (Corporations) |
+| The Home Depot | Fashion and retail | unknown | https://careers.homedepot.com/ | places page (Corporations) |
+| IKEA US | Fashion and retail | unknown | https://jobs.ikea.com/en/ | places page (Corporations) |
+| Allbirds | Fashion and retail | unknown | https://www.allbirds.com/pages/careers | places page (Corporations) |
+| Everlane | Fashion and retail | Greenhouse | https://www.everlane.com/pages/careers | Greenhouse feed (31 jobs) |
+| Kroger | Fashion and retail | Oracle Cloud HCM | https://www.krogerfamilycareers.com/en/sites/CX_2001 | places page (Corporations) |
+| lululemon | Fashion and retail | unknown | https://corporate.lululemon.com/careers | places page (Corporations) |
+| Under Armour | Fashion and retail | SAP SuccessFactors | https://careers.underarmour.com/ | places page (Corporations) |
+| Milken Institute | Philanthropy and think tanks | ADP | https://milkeninstitute.org/about/careers | places page (Corporations) |
+| Brookings Institution | Philanthropy and think tanks | iCIMS | https://www.brookings.edu/careers/ | places page (Corporations) |
+| Urban Institute | Philanthropy and think tanks | Workday | https://urban.wd115.myworkdayjobs.com/Urban-Careers | places page (Corporations) |
+| Rockefeller Foundation | Philanthropy and think tanks | ADP | https://www.rockefellerfoundation.org/about-us/careers/ | places page (Corporations) |
+| Ford Foundation | Philanthropy and think tanks | Workday | https://fordfoundation.wd1.myworkdayjobs.com/FordFoundationCareerPage | places page (Corporations) |
+| Gates Foundation | Philanthropy and think tanks | Workday | https://gatesfoundation.wd1.myworkdayjobs.com/Gates | places page (Corporations) |
+| MacArthur Foundation | Philanthropy and think tanks | unknown | https://www.macfound.org/ | places page (Corporations) |
+| Hewlett Foundation | Philanthropy and think tanks | unknown | https://hewlett.org/careers/ | places page (Corporations) |
+| Bloomberg Philanthropies | Philanthropy and think tanks | Greenhouse | https://www.bloomberg.org/about/careers/ | Greenhouse feed (1 jobs) |
+| Walton Family Foundation | Philanthropy and think tanks | unknown | https://www.waltonfamilyfoundation.org/careers | places page (Corporations) |
+| Schmidt Sciences | Philanthropy and think tanks | unknown | https://www.schmidtsciences.org/careers/ | places page (Corporations) |
+| Open Philanthropy | Philanthropy and think tanks | Ashby | https://coefficientgiving.org/about-us/careers/ | Ashby feed (2 jobs) |
+| Aspen Institute | Philanthropy and think tanks | unknown | https://www.aspeninstitute.org/careers/ | places page (Corporations) |
+| Carnegie Endowment | Philanthropy and think tanks | unknown | https://carnegieendowment.org/employment-opportunities-at-the-carnegie-endowment-for-international-peace | places page (Corporations) |
+| CSIS | Philanthropy and think tanks | unknown | https://www.csis.org/about/careers-culture | places page (Corporations) |
+| Atlantic Council | Philanthropy and think tanks | unknown | https://www.atlanticcouncil.org/careers/ | places page (Corporations) |
+| Wilson Center | Philanthropy and think tanks | unknown | https://www.wilsoncenter.org/ | places page (Corporations) |
+| RAND | Philanthropy and think tanks | unknown | https://www.rand.org/jobs.html | places page (Corporations) |
+| Niskanen Center | Philanthropy and think tanks | unknown | https://www.niskanencenter.org/careers/ | places page (Corporations) |
+| Third Way | Philanthropy and think tanks | Recruitee | https://www.thirdway.org/careers | places page (Corporations) |
+| Energy Foundation | Philanthropy and think tanks | Paylocity | https://www.ef.org/about-us/careers/ | places page (Corporations) |
+| ClimateWorks Foundation | Philanthropy and think tanks | Workable | https://www.climateworks.org/careers/ | places page (Corporations) |
+| Climate Policy Initiative | Philanthropy and think tanks | unknown | https://www.climatepolicyinitiative.org/about-cpi/careers/ | places page (Corporations) |
+| Inter-American Development Bank | Philanthropy and think tanks | unknown | https://www.iadb.org/ | places page (Corporations) |
+| BlackRock | Finance | Radancy / TalentBrew | https://careers.blackrock.com/ | sitemap source |
+| State Street | Finance | Phenom | https://careers.statestreet.com/global/en | sitemap source |
+| JPMorgan Chase | Finance | Oracle Cloud HCM | https://www.jpmorganchase.com/careers?redirect=careers_jpm | places page (Corporations) |
+| Citi | Finance | Radancy / TalentBrew | https://jobs.citi.com/ | over 1,000 job URLs: waiting for user decision |
+| Bank of America | Finance | Avature | https://careers.bankofamerica.com/en-us | places page (Corporations) |
+| Wells Fargo | Finance | unknown | https://www.wellsfargojobs.com/ | places page (Corporations) |
+| Goldman Sachs | Finance | unknown | https://www.goldmansachs.com/careers/ | places page (Corporations) |
+| Morgan Stanley | Finance | unknown | https://www.morganstanley.com/careers | places page (Corporations) |
+| Fannie Mae | Finance | unknown | https://www.fanniemae.com/careers | places page (Corporations) |
+| Freddie Mac | Finance | Phenom | https://careers.freddiemac.com/us/en | sitemap source |
+| Capital One | Finance | Radancy / TalentBrew | https://www.capitalonecareers.com/ | over 1,000 job URLs: waiting for user decision |
+| TIAA | Finance | Workday | https://tiaa.wd1.myworkdayjobs.com/en-US/Search | places page (Corporations) |
+| The Carlyle Group | Finance | unknown | https://www.carlyle.com/careers | places page (Corporations) |
+| MSCI | Finance | iCIMS | https://careers.msci.com/ | places page (Corporations) |
+| S&P Global | Finance | iCIMS | https://careers.spglobal.com/jobs? | places page (Corporations) |
+| Moody's | Finance | Radancy / TalentBrew | https://careers.moodys.com/en | sitemap source |
+| Vanguard | Finance | unknown | https://www.vanguardjobs.com/ | places page (Corporations) |
+| Prudential Financial | Finance | unknown | https://www.prudential.com/careers | places page (Corporations) |
+| Swiss Re | Finance | SAP SuccessFactors | https://www.swissre.com/careers.html | places page (Corporations) |
+| Visa | Finance | Workday | https://visa.wd5.myworkdayjobs.com/Visa | places page (Corporations) |
+| Mastercard | Finance | Phenom | https://careers.mastercard.com/us/en/ | sitemap source |
+| Amalgamated Bank | Finance | ADP | https://www.amalgamatedbank.com/careers | places page (Corporations) |
+| CBRE | Real estate | unknown | https://www.cbre.com/careers | places page (Corporations) |
+| JLL | Real estate | Workday | https://jll.wd1.myworkdayjobs.com/jllcareers | places page (Corporations) |
+| Cushman & Wakefield | Real estate | Workday | https://cw.wd1.myworkdayjobs.com/External | places page (Corporations) |
+| Brookfield | Real estate | unknown | https://www.brookfield.com/careers/life-at-brookfield | places page (Corporations) |
+| Hines | Real estate | unknown | https://www.hines.com/careers | places page (Corporations) |
+| BXP | Real estate | unknown | https://www.bxp.com/ | places page (Corporations) |
+| JBG SMITH | Real estate | unknown | https://www.jbgsmith.com/careers | places page (Corporations) |
+| Prologis | Real estate | unknown | https://www.prologis.com/careers | places page (Corporations) |
+| Federal Realty | Real estate | iCIMS | https://www.federalrealty.com/about/careers/ | places page (Corporations) |
+| Elme Communities | Real estate | unknown | https://www.elmecommunities.com/careers | places page (Corporations) |
+| Bozzuto | Real estate | Greenhouse | https://www.bozzuto.com/careers | Greenhouse feed (134 jobs) |
+| Greystar | Real estate | Radancy / TalentBrew | https://jobs.greystar.com | sitemap source |
+| Marriott International | Hospitality | Oracle Cloud HCM | https://careers.marriott.com/ | over 1,000 job URLs: waiting for user decision |
+| Hilton | Hospitality | Oracle Cloud HCM | https://jobs.hilton.com/ | places page (Corporations) |
+| Hyatt | Hospitality | unknown | https://careers.hyatt.com/ | places page (Corporations) |
+| IHG Hotels & Resorts | Hospitality | unknown | https://careers.ihg.com/ | places page (Corporations) |
+| Host Hotels & Resorts | Hospitality | unknown | https://www.hosthotels.com/careers | places page (Corporations) |
+| Choice Hotels | Hospitality | Workday | https://choicehotels.wd5.myworkdayjobs.com/HotelExternal | places page (Corporations) |
+| Airbnb | Hospitality | Greenhouse | https://careers.airbnb.com/ | Greenhouse feed (187 jobs) |
+| Sodexo | Hospitality | Avature | https://us.sodexo.com/careers | places page (Corporations) |
+| Aramark | Hospitality | unknown | https://careers.aramark.com/ | places page (Corporations) |
+| Microsoft | Tech | unknown | https://careers.microsoft.com/v2/global/en/home.html | places page (Corporations) |
+| Google | Tech | unknown | https://www.google.com/about/careers/applications/ | places page (Corporations) |
+| Apple | Tech | unknown | https://www.apple.com/careers/us/ | places page (Corporations) |
+| Salesforce | Tech | unknown | https://www.salesforce.com/company/careers/?bc=DB | places page (Corporations) |
+| Meta | Tech | unknown | https://www.metacareers.com/ | places page (Corporations) |
+| IBM | Tech | unknown | https://www.ibm.com/careers | places page (Corporations) |
+| Intel | Tech | unknown | https://jobs.intel.com/ | places page (Corporations) |
+| Dell Technologies | Tech | Oracle Cloud HCM | https://enterpriseplatform.dell.com/hcmUI/CandidateExperience/en/sites/careers | places page (Corporations) |
+| HP Inc. | Tech | unknown | https://careers.hp.com/ | places page (Corporations) |
+| Cisco | Tech | Phenom | https://careers.cisco.com/global/en | over 1,000 job URLs: waiting for user decision |
+| Adobe | Tech | Phenom | https://careers.adobe.com/us/en | places page (Corporations); tried as a sitemap source, but its job pages return HTTP 403 (262 of 262), so removed |
+| ServiceNow | Tech | Avature | https://careers.servicenow.com/ | places page (Corporations) |
+| Schneider Electric | Tech | unknown | https://www.se.com/ww/en/about-us/careers/overview/ | places page (Corporations) |
+| Siemens | Tech | unknown | https://www.siemens.com/en-us/company/jobs/ | places page (Corporations) |
+| Stripe | Tech | Greenhouse | https://stripe.com/careers | Greenhouse feed (765 jobs) |
+| Twilio | Tech | Eightfold | https://jobs.twilio.com/careers | places page (Corporations) |
+| Cloudflare | Tech | Greenhouse | https://www.cloudflare.com/careers/ | Greenhouse feed (541 jobs) |
+| Datadog | Tech | Greenhouse | https://careers.datadoghq.com/ | Greenhouse feed (387 jobs) |
+| Zillow | Tech | Workday | https://zillow.wd5.myworkdayjobs.com/Zillow_Group_External | places page (Corporations) |
+| Workiva | Tech | unknown | https://www.workiva.com/careers | places page (Corporations) |
+| Persefoni | Tech | Greenhouse | https://www.persefoni.com/company/careers | places page (Corporations) |
+| Pachama | Tech | unknown | https://relae.co/ | places page (Corporations) |
+| Normative | Tech | Teamtailor | https://careers.greenly.earth/ | sitemap source |
+| Ecovadis | Tech | SmartRecruiters | https://ecovadis.com/careers/ | places page (Corporations) |
 
 ## Appendix B: the first 24 jobs the user reviewed (guard list)
 Accuracy was approved on these. Later rules removed 9 of them on purpose: 3 engineer titles, 2 attorney titles,

@@ -20,6 +20,15 @@ greenhouse:
   - {slug: solsystems, name: Sol Systems}
   - {slug: climateimperative, name: Climate Imperative Foundation}
   - {slug: bezosearthfund, name: Bezos Earth Fund}
+  - {slug: phxproduction, name: The Honest Company}
+  - {slug: sweetgreen, name: sweetgreen}
+  - {slug: everlane, name: Everlane}
+  - {slug: bloombergorg, name: Bloomberg Philanthropies}
+  - {slug: bozzuto, name: Bozzuto}
+  - {slug: airbnb, name: Airbnb}
+  - {slug: stripe, name: Stripe}
+  - {slug: cloudflare, name: Cloudflare}
+  - {slug: datadog, name: Datadog}
 lever:
   - {slug: arcadia, name: Arcadia}
   - {slug: sierraclub, name: Sierra Club}
@@ -27,6 +36,7 @@ lever:
   - {slug: hasi, name: Hannon Armstrong}
   - {slug: cascade-climate, name: Cascade Climate}
   - {slug: pacific-environment, name: Pacific Environment}
+
 ashby:
   - {slug: watershed, name: Watershed}
   - {slug: sweep, name: Sweep}
@@ -35,13 +45,30 @@ ashby:
   - {slug: aurorasolar, name: Aurora Solar}
   - {slug: generate, name: Generate Capital}
   - {slug: dandelion, name: Dandelion Energy}
+  - {slug: impossible-foods, name: Impossible Foods}
+  - {slug: coefficientgiving, name: Open Philanthropy (Coefficient Giving)}
 # Employers with no job-board feed, read from their public sitemap + schema.org JobPosting data
 # (scripts/sitemap_jobs.py). To add one: name, the sitemap URL (see <host>/robots.txt), and
 # job_url = a regex that matches only job-page URLs in that sitemap.
 #   Phenom careers sites: job_url '/job/'      iCIMS careers sites: job_url '/jobs/\d+/'
+#   Radancy / TalentBrew: '/job/'      Teamtailor: '/jobs/\d+'
 sitemap:
   - {name: ICF, sitemap: "https://careers.icf.com/us/en/sitemap.xml", job_url: '/job/'}
   - {name: The Nature Conservancy, sitemap: "https://careers.tnc.org/us/en/sitemap.xml", job_url: '/job/'}
   - {name: Dewberry, sitemap: "https://careers-dewberry.icims.com/sitemap.xml", job_url: '/jobs/\d+/'}
   - {name: Natural Resources Defense Council, sitemap: "https://careers-nrdc.icims.com/sitemap.xml", job_url: '/jobs/\d+/'}
   - {name: Cadmus Group, sitemap: "https://careers-cadmusgroup.icims.com/sitemap.xml", job_url: '/jobs/\d+/'}
+  - {name: Unilever, sitemap: "https://careers.unilever.com/sitemap.xml", job_url: '/job/'}
+  - {name: "Procter & Gamble", sitemap: "https://www.pgcareers.com/us/en/sitemap.xml", job_url: '/job/'}
+  - {name: Conagra Brands, sitemap: "https://careers.conagrabrands.com/us/en/sitemap.xml", job_url: '/job/'}
+  - {name: Oatly, sitemap: "https://careers.oatly.com/sitemap.xml", job_url: '/jobs/\d+'}
+  - {name: Mars, sitemap: "https://careers.mars.com/us/en/sitemap.xml", job_url: '/job/'}
+  - {name: Keurig Dr Pepper, sitemap: "https://careers.keurigdrpepper.com/sitemap.xml", job_url: '/job/'}
+  - {name: PVH, sitemap: "https://careers.pvh.com/us/en/sitemap.xml", job_url: '/job/'}
+  - {name: BlackRock, sitemap: "https://careers.blackrock.com/sitemap.xml", job_url: '/job/'}
+  - {name: State Street, sitemap: "https://careers.statestreet.com/global/en/sitemap.xml", job_url: '/job/'}
+  - {name: Freddie Mac, sitemap: "https://careers.freddiemac.com/us/en/sitemap.xml", job_url: '/job/'}
+  - {name: "Moody's", sitemap: "https://careers.moodys.com/sitemap.xml", job_url: '/job/'}
+  - {name: Mastercard, sitemap: "https://careers.mastercard.com/us/en/sitemap.xml", job_url: '/job/'}
+  - {name: Greystar, sitemap: "https://jobs.greystar.com/sitemap.xml", job_url: '/job/'}
+  - {name: Normative (Greenly), sitemap: "https://careers.greenly.earth/sitemap.xml", job_url: '/jobs/\d+'}
