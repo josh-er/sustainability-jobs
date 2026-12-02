@@ -57,6 +57,25 @@ How things work and how to operate them: `README.md`. All tuning: `keywords.yml`
 - **"More places to look" page, DONE and live** (`employers_manual.yml`, 83 employers, `scripts/build_places.py` -> `site/places.html`,
   linked from the header; groups: Workday, city and county governments, universities and utilities, other; weak census evidence shown as "System unknown").
 
+## Recall test result (2026-12-01, 11 jobs the user found by hand; none in jobs.json)
+Systems come from the URL domain only (no fetches). "Rules" = would our rules show it if we could pull it (title + location only; description unknown unless noted).
+| # | Job | Employer list | System | Rules |
+|---|---|---|---|---|
+| 1 | TNC Gift Planning Development Coordinator | crawl list (sitemap) | Phenom | Pulled (Arlington VA, 2026-11-24) and dropped: no title term, description has 1 term ("conservation"), needs 2 |
+| 2 | ACEEE Program Assistant | places page (unknown) | own WordPress site | Unknown: no title term, needs 3 description terms |
+| 3 | HowGood Event Coordinator/EA | neither | LinkedIn only | Unknown: no title term, needs 3 description terms |
+| 4 | Environ Sustainability Analyst | neither | LinkedIn only | Shown (title term, level word); location unknown |
+| 5 | WWF Specialist, Private Sector Engagement | places page (listed as iCIMS, wrong) | SmartRecruiters | Unknown: no title term, needs 3 description terms |
+| 6 | Keybridge Research Assistant | neither | BambooHR | Unknown: no title term, needs 3 description terms |
+| 7 | Guidehouse Energy Efficiency Consultant, Arlington | places page (Workday) | Workday | Shown (title term, Arlington) |
+| 8 | Drop Mobility Growth Coordinator | neither | Notion page | Unknown: no title term; location unknown |
+| 9 | Gensler Sustainability/LEED Specialist - Junior | neither | not identified (talent.gensler.com) | Shown if DC/Arlington/Alexandria or US remote |
+| 10 | DC DOEE Program Analyst | places page (unknown) | foodimpactcareers.com (third-party board) | Dropped: program-analyst title rule (no sustainability term in title) |
+| 11 | Nestle Sustainable Sourcing Associate, Arlington | neither | URL shape of Radancy/TalentBrew (unconfirmed) | Shown (title term, Arlington) |
+Counts: employer not pulled at all 10 (on places page 4, on neither list 6); pulled but dropped by a rule 1 (TNC);
+would be dropped by a rule even if pulled 2 (TNC, DOEE); would show if pulled 4 (Environ, Guidehouse, Gensler, 4, 7, 9, 11);
+undecidable without the description 5 (2, 3, 5, 6, 8; all lack a strong title term).
+
 ## 3. Decisions (do not re-litigate without new information)
 - **Age limit is 180 days** (was 60, then 120). Why: two well-matched Dewberry jobs (Environmental Scientist II and III, Fairfax, VA)
   were 124 days old and still open; employers on sitemap and feed sources often leave jobs up for months. USAJobs stays at `DatePosted=60`, the most its API allows.
