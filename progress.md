@@ -8,7 +8,8 @@ How things work and how to operate them: `README.md`. All tuning: `keywords.yml`
 
 ## 1. Current state (as of 2026-11-29)
 - Live site: https://josh-er.github.io/sustainability-jobs/ (more places to look: .../places.html, 206 employers in 5 collapsible groups, incl. 123 Corporations).
-- Jobs shown: **19** (run 46301436350, hand-started, 9m20s, success). Source mix: Greenhouse 8, Lever 3, Ashby 3, USAJobs 4, sitemap 1 (ICF).
+- Jobs shown: **18** (run 46816826736, hand-started 2026-12-02, success, 38 minutes: L'Oreal's first crawl fetched 1,493 pages, later runs use the cache). Source mix: Greenhouse 7, Lever 4, Ashby 3, USAJobs 3, sitemap 1 (ICF).
+  Versus the previous live list (25): 2 new (Department of Energy Environmental Protection Specialist, Washington DC; Jobgether Sr. Manager, Enterprise Strategy - Sustainability Planning), 9 gone (6 by the new coach/zone rules, the rest expired or aged out). The 15 corporate sitemap sources plus 11 new boards kept 0 jobs.
 - Pulled by that run: Greenhouse 1,350, Lever 3,841, Ashby 283, USAJobs 44 (pass A 29, pass B 15), sitemap 970
   (ICF 344, TNC 73, Dewberry 519, NRDC 22, Cadmus 19). 40 feed boards, 0 errored.
 - Scheduled runs: the weekly discovery ran on its own schedule on 2026-11-29 (17:10 UTC, about 8.5 hours late) and
@@ -24,7 +25,7 @@ How things work and how to operate them: `README.md`. All tuning: `keywords.yml`
   (location rule, level, engineer/sales titles); some Radancy sites (Moody's, Greystar) give no location in JSON-LD, so those postings are logged as
   "location unknown" and hidden. L'Oreal (1,494 URLs) was added later by the user's decision. Not added, over 1,000 job URLs: Chipotle 8,372; Citi 3,019; Capital One 1,917;
   Marriott 29,174; Cisco 1,355 (the user said not to add them).
-- Local, committed and NOT pushed: the 180-day age limit (commits raising 60 -> 120 -> 180 days),
+- Pushed 2026-12-02 (all local work): the 180-day age limit (commits raising 60 -> 120 -> 180 days),
   plus this file. At 120 days it added 2 jobs (Winrock International Technical Lead, Sustainability Services, Remote (US), posted 2026-09-16;
   Entrata Product Manager, Utilities - Sustainability, Remote (US), posted 2026-09-14). Push needs the user's approval.
 - Secrets `USAJOBS_EMAIL` and `USAJOBS_API_KEY` are set in the repo. Pushes are scanned for secrets: do not commit raw
