@@ -34,7 +34,7 @@ CASES = [
     ("intern remote", J("Sustainability Intern", "Remote", remote=True), True),
     # Change A: her rules
     ("A1 Maryland-only hidden", J("Environmental Specialist", "College Park, MD"), False),
-    ("A1 Maryland + Virginia kept", J("Environmental Specialist", "Manassas, VA; Rockville, MD"), True),
+    ("A1 Maryland + Arlington kept", J("Environmental Specialist", "Arlington, VA; Rockville, MD"), True),
     ("A1 remote limited to Maryland hidden", J("Sustainability Analyst", "Remote - Maryland", remote=True), False),
     ("A1 US-wide remote kept", J("Sustainability Analyst", "Remote - US", remote=True), True),
     ("A2 engineer hidden", J("Commissioning Engineer, Renewables", "Remote - US", remote=True), False),
@@ -42,6 +42,21 @@ CASES = [
     ("A3 attorney hidden", J("Trial Attorney - Environmental Defense Section"), False),
     ("A4 inspector hidden", J("Virginia State Safety & Emissions Inspector", "Springfield, VA"), False),
     ("A4 emissions still strong elsewhere", J("Emissions Reduction Analyst"), True),
+    # Coach title (her rule)
+    ("C coach hidden (Leland)", J("Climate Tech & Sustainability Coach", "Remote (US)", remote=True), False),
+    ("C coaches hidden", J("Sustainability Coaches"), False),
+    # Zone: Washington DC, Arlington, Alexandria + US-wide remote (her rule)
+    ("Z Washington DC kept", J("ESG Associate", "Washington, DC"), True),
+    ("Z Alexandria VA kept", J("ESG Associate", "Alexandria, VA"), True),
+    ("Z Alexandria LA hidden", J("ESG Associate", "Alexandria, LA"), False),
+    ("Z Fairfax hidden", J("Environmental Scientist II", "Fairfax, VA"), False),
+    ("Z Falls Church hidden", J("Environmental Scientist II", "Falls Church, VA"), False),
+    ("Z Loudoun hidden", J("Environmental Scientist II", "Leesburg, VA (Loudoun County)"), False),
+    ("Z Reston hidden", J("Environmental Scientist II", "Reston, Virginia"), False),
+    ("Z Prince William hidden", J("Environmental Scientist II", "Manassas, VA"), False),
+    ("Z Northern Virginia hidden", J("Environmental Scientist II", "Northern Virginia"), False),
+    ("Z Fairfax + Arlington kept", J("Environmental Scientist II", "Fairfax, VA | Arlington, VA"), True),
+    ("Z remote Virginia hidden", J("Sustainability Analyst", "Remote - Virginia", remote=True), False),
     # Change B: project / program roles
     ("B sustainability program manager", J("Sustainability Program Manager"), True),
     ("B generic program manager", J("Program Manager, IT Infrastructure"), False),

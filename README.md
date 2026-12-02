@@ -61,7 +61,7 @@ own site) cannot be added.
 Everything is in `keywords.yml`, with comments: title terms, description terms, supply-chain
 phrases, levels to drop (director, VP...), project/program titles (shown only with a
 sustainability term in the title), max years of experience, false-match exclusions (engineer,
-attorney, vehicle-inspection roles), licenses, boilerplate phrases and the DC commute-zone patterns (DC and Northern Virginia; Maryland-only jobs are hidden, US-wide
+attorney, vehicle-inspection roles), licenses, boilerplate phrases and the location-zone patterns (Washington DC, Arlington and Alexandria only; other Virginia and Maryland jobs are hidden, US-wide
 remote jobs stay). No code changes needed.
 Use `?debug=1` on the site (e.g. `.../sustainability-jobs/?debug=1`) to see each job's score breakdown.
 

@@ -128,6 +128,7 @@ exclude_title:
   - engineer          # any form: engineer, engineers, engineering (her rule)
   - engineering
   - attorney          # her rule
+  - coach             # her rule (e.g. 'Climate Tech & Sustainability Coach')
   # automotive / vehicle inspection roles (her rule). Title only, so 'emissions' still counts
   # as a strong term everywhere else.
   - automotive
@@ -174,9 +175,10 @@ boilerplate_phrases:
   - who we are
   - our mission is
 
-# Commute zone (regular expressions, lowercase): DC and Northern Virginia only.
-# Maryland is NOT in the zone (her rule). A job located only in Maryland is hidden;
-# a job that also lists a DC or Virginia location stays. US-wide remote jobs stay.
+# Location zone (regular expressions, lowercase): Washington DC, Arlington VA and Alexandria VA only.
+# Fairfax, Falls Church, Loudoun, Prince William and their towns are NOT in the zone, and neither is Maryland
+# (her rules). A job that lists a zone location among others stays. US-wide remote jobs stay;
+# remote limited to one state (other than DC) is hidden.
 zone:
   - '\bdc\b'
   - '\bd\.c\.'
@@ -184,9 +186,3 @@ zone:
   - 'washington,? (dc|d\.c\.)'
   - 'arlington,? (va|virginia)'
   - 'alexandria,? (va|virginia)'
-  - 'fairfax'
-  - 'falls church'
-  - 'loudoun'
-  - 'leesburg|ashburn|herndon|reston|mclean|tysons|vienna,? (va|virginia)|chantilly|springfield,? (va|virginia)|annandale|sterling,? (va|virginia)'
-  - 'prince william|manassas|woodbridge,? (va|virginia)'
-  - 'northern virginia|\bnova\b|\bdmv\b|national capital'

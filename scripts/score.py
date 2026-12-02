@@ -17,13 +17,13 @@ STATE_NAME_RE = re.compile(r"\b(?:alabama|alaska|arizona|arkansas|california|col
                            r"maryland|missouri|montana|nebraska|nevada|new hampshire|new jersey|new mexico|"
                            r"new york|north carolina|north dakota|ohio|oklahoma|oregon|pennsylvania|"
                            r"rhode island|south carolina|south dakota|tennessee|texas|utah|vermont|"
-                           r"west virginia|washington state|wisconsin|wyoming)\b")
+                           r"virginia|west virginia|washington state|wisconsin|wyoming)\b")
 US_RE = re.compile(r"\b(us|usa|u\.s\.a?\.?|united states|nationwide|anywhere in the u)\b", re.I)
 FOREIGN_RE = re.compile(
     r"\b(canada|united kingdom|uk|ireland|europe|european union|eu|emea|apac|asia|india|germany|"
     r"france|spain|italy|netherlands|poland|portugal|mexico|brazil|latam|australia|new zealand|"
     r"singapore|japan|china|israel|south africa|nigeria|kenya|philippines|colombia|argentina)\b", re.I)
-OK_STATES = {"DC", "VA"}  # remote limited to Maryland (or any other state) is hidden
+OK_STATES = {"DC"}  # remote limited to any one state (Maryland, Virginia...) is hidden; US-wide remote stays
 
 
 def load_keywords(path=ROOT / "keywords.yml"):
