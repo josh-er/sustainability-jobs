@@ -17,12 +17,46 @@ GROUPS = [
     ("corporations", "Corporations", "Larger companies and organizations (consumer goods, food and beverage, beauty, fashion and retail, "
      "philanthropy and think tanks, finance, real estate, hospitality, tech). A system shown as unknown means the careers page could not be read."),
 ]
+KEYWORDS = ["sustainability analyst", "ESG analyst"]
+# (site, DC url template, remote url template, test status). {k} = url-encoded keywords.
+SEARCHES = [
+    ("LinkedIn", "https://www.linkedin.com/jobs/search/?keywords={k}&location=Washington%2C%20DC",
+     "https://www.linkedin.com/jobs/search/?keywords={k}&location=United%20States&f_WT=2", "Not tested (this site is never fetched)."),
+    ("Indeed", "https://www.indeed.com/jobs?q={k}&l=Washington%2C+DC", "https://www.indeed.com/jobs?q={k}&l=Remote",
+     "Not tested (this site is never fetched)."),
+    ("Idealist", "https://www.idealist.org/en/jobs?q={k}&searchMode=true&location=Washington%2C%20DC",
+     "https://www.idealist.org/en/jobs?q={k}&searchMode=true&locationType=REMOTE",
+     "Search words checked; the location and remote filters are untested."),
+    ("Climatebase", "https://climatebase.org/jobs?l=Washington%2C+DC&q={k}&p=0", "https://climatebase.org/jobs?l=&q={k}&p=0&remote=true",
+     "Not tested (the site blocks automated requests)."),
+    ("USAJobs", "https://www.usajobs.gov/search/results/?k={k}&l=Washington%2C%20DC",
+     "https://www.usajobs.gov/search/results/?k={k}&remote=True",
+     "The page opens; the search words and filters could not be checked (the page builds its results in the browser)."),
+]
 norm = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
 
 
 def pulled_names():
     co = yaml.safe_load((ROOT / "companies.yml").read_text()) or {}
     return {norm(r["name"]) for rows in co.values() for r in rows or [] if isinstance(r, dict) and "name" in r}
+
+
+def searches_html(esc):
+    import urllib.parse
+    out = ['<section class="place-group searches"><h2>Ready-made searches</h2>',
+           '<p class="place-note">Each link opens a search in your own browser. The searches are for sustainability analyst and ESG analyst, '
+           'in Washington DC or remote.</p><ul class="place-list">']
+    for site, dc, rem, status in SEARCHES:
+        links = []
+        for kw_ in KEYWORDS:
+            q = urllib.parse.quote(kw_) if site in ("LinkedIn", "Idealist", "USAJobs") else urllib.parse.quote_plus(kw_)
+            for label, tpl in (("Washington DC", dc), ("remote", rem)):
+                links.append(f'<a href="{esc(tpl.format(k=q), quote=True)}" target="_blank" rel="noopener noreferrer">'
+                             f'{esc(kw_)}, {label}<span class="sr-only"> (opens in a new tab)</span></a>')
+        out.append(f'<li class="place"><span class="place-name">{esc(site)}</span>'
+                   f'<span class="search-links">{" ".join(links)}</span><span class="meta"><span>{esc(status)}</span></span></li>')
+    out.append("</ul></section>")
+    return "\n".join(out)
 
 
 def render():
@@ -66,6 +100,7 @@ def render():
 </header>
 <main class="places">
   <p class="places-intro">The jobs list cannot read these employers automatically. Check their careers pages by hand. Links open in a new tab.</p>
+{searches_html(esc)}
 {chr(10).join(body)}
 </main>
 </body>

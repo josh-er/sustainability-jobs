@@ -13,12 +13,17 @@ How things work and how to operate them: `README.md`. All tuning: `keywords.yml`
   (ICF 344, TNC 73, Dewberry 519, NRDC 22, Cadmus 19). 40 feed boards, 0 errored.
 - Scheduled runs: the weekly discovery ran on its own schedule on 2026-11-29 (17:10 UTC, about 8.5 hours late) and
   succeeded. The first scheduled *daily* run (10:17 UTC) is still unobserved: it did not fire on 2026-11-29. Check the Actions tab on 2026-11-30.
+- **"Ready-made searches" on the places page (2026-12-02):** links for LinkedIn, Indeed, Idealist, Climatebase, USAJobs (sustainability analyst and
+  ESG analyst; Washington DC and remote). Never fetched LinkedIn or Indeed. Tested with one request each: Idealist (search words show in the page; location and
+  remote filters untested), USAJobs (page opens, filters not checkable, JS page). Climatebase's robots.txt returned a Cloudflare challenge (403), so untested.
+  All remote variants and all location filters are untested; the page says so per site.
+- Workflow timeout raised to 60 minutes (L'Oreal's first crawl is about 1,494 requests at 1 per second, about 25 minutes on its own).
 - **Corporations census, local and NOT pushed (2026-12-02):** 148 employers (Appendix C). Added to feeds: Greenhouse 9, Ashby 2, Lever 0.
   Added to the sitemap source: 14 (Unilever, P&G us/en, Conagra, Oatly, Mars us/en, KDP, PVH us/en, BlackRock, State Street, Freddie Mac, Moody's,
   Mastercard, Greystar, Normative/Greenly). 123 on the places page under "Corporations". A local full run found 0 kept jobs from any of them
   (location rule, level, engineer/sales titles); some Radancy sites (Moody's, Greystar) give no location in JSON-LD, so those postings are logged as
-  "location unknown" and hidden. Not added, over 1,000 job URLs, waiting for the user: Chipotle 8,372; L'Oreal 1,494; Citi 3,019; Capital One 1,917;
-  Marriott 29,174; Cisco 1,355.
+  "location unknown" and hidden. L'Oreal (1,494 URLs) was added later by the user's decision. Not added, over 1,000 job URLs: Chipotle 8,372; Citi 3,019; Capital One 1,917;
+  Marriott 29,174; Cisco 1,355 (the user said not to add them).
 - Local, committed and NOT pushed: the 180-day age limit (commits raising 60 -> 120 -> 180 days),
   plus this file. At 120 days it added 2 jobs (Winrock International Technical Lead, Sustainability Services, Remote (US), posted 2026-09-16;
   Entrata Product Manager, Utilities - Sustainability, Remote (US), posted 2026-09-14). Push needs the user's approval.
@@ -123,7 +128,7 @@ Moody's Analyst - Sustainable Finance Assessments, Stockholm; Normative Climate 
   X-RateLimit-Concurrent-*; 429 on excess. The two live responses carried none of these headers.
 - WWF (`WorldWildlifeFundInc1`): HTTP 200, totalFound 49. Fields per posting: id, name, uuid, jobAdId, defaultJobAd, refNumber, company{identifier,name},
   releasedDate, location{city,country,remote,hybrid,hybridDescription,fullLocation}, industry, department, function, typeOfEmployment, experienceLevel,
-  ref (link to the full posting, which holds the job description), plus language and customField. The list has no description.
+  customField, visibility, ref (link to the full posting) and language. The list has no job description.
 - Ramboll (`Ramboll`): HTTP 200, totalFound 0. The company identifier is probably different; not retried (one request each).
 - Census employers on SmartRecruiters: 3 (WWF, Ramboll, Ecovadis).
 - Decision needed from the user: robots.txt says no for our bot, so a connector would break our robots rule. Not built.
@@ -315,7 +320,7 @@ SmartRecruiters, PeopleAdmin, SAP SuccessFactors and the two own-portal sites (W
 Larger companies and organizations that may post sustainability roles remote in the US or in DC, Arlington or Alexandria. Method: careers page found by URL guess, system from the final URL, redirect or links on the page (Workday identified from the URL domain only, never requested; LinkedIn never fetched; robots.txt read first; 1 request per second per host; stop on first 429, which happened only on SC Johnson). Pages whose robots.txt could not be read (HTTP 403 from the site's bot filter) were not fetched: system "unknown", URL unverified.
 Greenhouse boards confirmed with a live request to boards-api.greenhouse.io (board name matches the employer); 7 of the 9 had no readable careers page evidence and were found by board-name probe (sweetgreen, Everlane, Bozzuto, Airbnb, Stripe, Cloudflare, Datadog). Sitemap source: robots allows, JobPosting JSON-LD on sampled pages, 1,000 job URLs or fewer.
 Counts by system: unknown 69; Workday 16; Greenhouse 10; Radancy / TalentBrew 9; Phenom 9; SAP SuccessFactors 7; iCIMS 6; Oracle Cloud HCM 5; ADP 3; Avature 3; Workable 2; Teamtailor 2; Ashby 2; Eightfold 2; Recruitee 1; Paylocity 1; SmartRecruiters 1.
-Persefoni is on Greenhouse by page evidence but its board slug returned 404, so it is on the places page. Over 1,000 job URLs, NOT added, waiting for the user: Chipotle 8,372; L'Oreal 1,494; Citi 3,019; Capital One 1,917; Marriott International 29,174; Cisco 1,355.
+Persefoni is on Greenhouse by page evidence but its board slug returned 404, so it is on the places page. Over 1,000 job URLs, NOT added (L'Oreal later added by the user): Chipotle 8,372; L'Oreal 1,494; Citi 3,019; Capital One 1,917; Marriott International 29,174; Cisco 1,355.
 
 | Employer | Type | System | Careers URL | Where it goes |
 |---|---|---|---|---|
