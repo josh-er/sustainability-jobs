@@ -82,6 +82,35 @@ Counts: employer not pulled at all 10 (on places page 4, on neither list 6); pul
 would be dropped by a rule even if pulled 2 (TNC, DOEE); would show if pulled 4 (Environ, Guidehouse, Gensler, 4, 7, 9, 11);
 undecidable without the description 5 (2, 3, 5, 6, 8; all lack a strong title term).
 
+## Funnel: 14 corporate sitemap sources (2026-12-02, from the page cache, same rules as the pipeline)
+Pulled = usable JobPosting pages. Unknown location and too old are counted first and removed. Strong title = a `title_strong` term in the title.
+The reason columns count strong-title jobs by the first rule that dropped them. Shown = kept by the rules (any path). Totals: pulled 4,006; unknown
+location 38; too old 22; strong title 15; dropped by location 13, level 2, experience 0, exclusions 0; shown 0.
+
+| Employer | Pulled | Unknown loc | Too old | Strong title | Location | Level | Exp. | Excl. | Shown |
+|---|---|---|---|---|---|---|---|---|---|
+| Unilever | 275 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Procter & Gamble | 208 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Conagra Brands | 206 | 0 | 0 | 5 | 5 | 0 | 0 | 0 | 0 |
+| Oatly | 23 | 0 | 2 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Mars | 420 | 0 | 0 | 2 | 1 | 1 | 0 | 0 | 0 |
+| Keurig Dr Pepper | 720 | 0 | 9 | 3 | 3 | 0 | 0 | 0 | 0 |
+| PVH | 521 | 5 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| BlackRock | 246 | 1 | 1 | 2 | 1 | 1 | 0 | 0 | 0 |
+| State Street | 360 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Freddie Mac | 60 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Moody's | 318 | 16 | 9 | 2 | 2 | 0 | 0 | 0 | 0 |
+| Mastercard | 131 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Greystar | 500 | 12 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Normative (Greenly) | 18 | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 0 |
+
+All 15 strong-title jobs dropped (location unless noted): Conagra EHS Specialist, Council Bluffs IA; Conagra EHS Manager, Quincy MI; Conagra Senior
+Environmental Specialist Wastewater, 9 non-zone plants; Conagra EHS Manager (Food Manufacturing), Oakdale CA; Conagra EHS Manager, Denver/Aurora CO;
+Mars VP Enterprise Technology ... Sustainability, Chicago (level: VP); Mars Assistant General Counsel, Sustainability Human Rights..., McLean VA and
+Chicago; KDP Summer 2027 Intern EHS, Aspers; KDP EHS Specialist, Essex; KDP Winter 2027 Co-op EHS, Columbus; BlackRock Analyst, Sustainable Investing
+Research, Budapest; BlackRock VP, Corporate Sustainability Reporting, Edinburgh (level: VP); Moody's AVP-Sustainable Finance Assessments, Tokyo;
+Moody's Analyst - Sustainable Finance Assessments, Stockholm; Normative Climate Data Analyst Intern, Paris. None is in DC, Arlington or Alexandria.
+
 ## 3. Decisions (do not re-litigate without new information)
 - **Age limit is 180 days** (was 60, then 120). Why: two well-matched Dewberry jobs (Environmental Scientist II and III, Fairfax, VA)
   were 124 days old and still open; employers on sitemap and feed sources often leave jobs up for months. USAJobs stays at `DatePosted=60`, the most its API allows.
