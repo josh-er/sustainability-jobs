@@ -111,6 +111,23 @@ Chicago; KDP Summer 2027 Intern EHS, Aspers; KDP EHS Specialist, Essex; KDP Wint
 Research, Budapest; BlackRock VP, Corporate Sustainability Reporting, Edinburgh (level: VP); Moody's AVP-Sustainable Finance Assessments, Tokyo;
 Moody's Analyst - Sustainable Finance Assessments, Stockholm; Normative Climate Data Analyst Intern, Paris. None is in DC, Arlington or Alexandria.
 
+## SmartRecruiters public posting API check (2026-12-02, read only, no connector code)
+- Documented: yes. developers.smartrecruiters.com "Posting API" lists `GET https://api.smartrecruiters.com/v1/companies/{companyIdentifier}/postings`
+  (query: q, limit, offset, country, region, city, department, language) and `/postings/{id}`; the docs example is a plain curl with no token, and the
+  request worked with no auth. The docs frame it as a way for a company's own customers to build their career sites; they publish no separate API terms
+  (the only "Terms" page is about assessment pricing; smartrecruiters.com/legal/api-terms is 404). The website terms of use cover the candidate portal and
+  forbid "automatic means to access content or data from other users"; whether that reaches this endpoint is unresolved.
+- robots.txt on api.smartrecruiters.com: `User-agent: LinkedInBot` allows `/v1/companies/`; `User-agent: *` is `Disallow: /`. So our bot is disallowed.
+  Mistake on my side: I read robots.txt in the same command as the two requests, so both requests were made before I had looked at it.
+- Rate limits (docs): most endpoints 10 requests per second and 8 concurrent per API credential; headers X-RateLimit-Limit/Remaining and
+  X-RateLimit-Concurrent-*; 429 on excess. The two live responses carried none of these headers.
+- WWF (`WorldWildlifeFundInc1`): HTTP 200, totalFound 49. Fields per posting: id, name, uuid, jobAdId, defaultJobAd, refNumber, company{identifier,name},
+  releasedDate, location{city,country,remote,hybrid,hybridDescription,fullLocation}, industry, department, function, typeOfEmployment, experienceLevel,
+  ref (link to the full posting, which holds the job description), plus language and customField. The list has no description.
+- Ramboll (`Ramboll`): HTTP 200, totalFound 0. The company identifier is probably different; not retried (one request each).
+- Census employers on SmartRecruiters: 3 (WWF, Ramboll, Ecovadis).
+- Decision needed from the user: robots.txt says no for our bot, so a connector would break our robots rule. Not built.
+
 ## 3. Decisions (do not re-litigate without new information)
 - **Age limit is 180 days** (was 60, then 120). Why: two well-matched Dewberry jobs (Environmental Scientist II and III, Fairfax, VA)
   were 124 days old and still open; employers on sitemap and feed sources often leave jobs up for months. USAJobs stays at `DatePosted=60`, the most its API allows.
