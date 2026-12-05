@@ -38,6 +38,7 @@ def load_keywords(path=ROOT / "keywords.yml"):
     kw["_ex_title"] = _any(kw["exclude_title"])
     kw["_ex_desc"] = _any(kw["exclude_description"])
     kw["_license"] = _any(kw["license_required"])
+    kw["_mission_level"] = _any(kw.get("mission_level_words") or ["coordinator"])
     kw["_zone"] = [re.compile(z) for z in kw["zone"]]
     return kw
 
@@ -181,6 +182,8 @@ def evaluate(job, kw):
         ok = bool(title_hits) or len(sc_phr) >= 2
         why = "supply chain needs sustainability title or 2+ phrases"
     elif title_hits:
+        ok, why = True, ""
+    elif kw.get("mission_no_title_term") and job.get("mission") and kw["_mission_level"].search(title):
         ok, why = True, ""
     else:
         ok = bool(level) and len(desc_hits) >= need

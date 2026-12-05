@@ -79,6 +79,22 @@ if a > b:
     bad += 1
     print(f"FAIL B boost: program manager {a} > specialist {b}")
 # age limit: 180 days (see run.py)
+# mission_no_title_term: off by default; on only for jobs at a mission employer with a level word
+MJ = lambda title, loc="Washington, DC": {**J(title, loc), "mission": True}
+kw_on = score.load_keywords()
+kw_on["mission_no_title_term"] = True
+MISSION = [("mission rule is off by default", kw["mission_no_title_term"] is False),
+           ("off: mission job without term hidden", not score.evaluate(MJ("Executive Assistant"), kw)[0]),
+           ("on: mission job shown", score.evaluate(MJ("Executive Assistant"), kw_on)[0]),
+           ("on: non-mission job hidden", not score.evaluate(J("Executive Assistant"), kw_on)[0]),
+           ("on: no level word hidden", not score.evaluate(MJ("Office Manager"), kw_on)[0]),
+           ("on: engineer still hidden", not score.evaluate(MJ("Associate Engineer"), kw_on)[0]),
+           ("on: location still applies", not score.evaluate(MJ("Program Associate", "Denver, CO"), kw_on)[0]),
+           ("on: program analyst rule kept", not score.evaluate(MJ("Program Analyst"), kw_on)[0])]
+for name, ok in MISSION:
+    if not ok:
+        bad += 1
+        print(f"FAIL {name}")
 import run  # noqa: E402
 from datetime import date, timedelta  # noqa: E402
 today = date(2026, 11, 29)
@@ -91,6 +107,6 @@ for name, ok in AGE:
     if not ok:
         bad += 1
         print(f"FAIL {name}")
-total = len(CASES) + 1 + len(AGE)
+total = len(CASES) + 1 + len(AGE) + len(MISSION)
 print(f"{total - bad}/{total} passed")
 sys.exit(1 if bad else 0)

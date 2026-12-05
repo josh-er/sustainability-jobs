@@ -2,24 +2,26 @@
 #   slug = the part of the careers-page URL after the host:
 #     boards.greenhouse.io/<slug>   jobs.lever.co/<slug>   jobs.ashbyhq.com/<slug>
 #   name = how it is shown on the site.
+# mission: true = environmental/conservation nonprofit, think tank, or a company whose core business is
+# sustainability or climate. Used only by the optional mission_no_title_term setting in keywords.yml.
 # Every board below was confirmed with a live request that identified the employer.
 # The weekly discovery run finds many more boards on its own (see boards.json).
 greenhouse:
-  - {slug: greenpeace, name: Greenpeace USA}
-  - {slug: sunnova, name: Sunnova}
-  - {slug: energyhub, name: EnergyHub}
+  - {slug: greenpeace, name: Greenpeace USA, mission: true}
+  - {slug: sunnova, name: Sunnova, mission: true}
+  - {slug: energyhub, name: EnergyHub, mission: true}
   - {slug: pivotbio, name: Pivot Bio}
-  - {slug: carbonchain, name: CarbonChain}
-  - {slug: winrock, name: Winrock International}
-  - {slug: americancleanpowerassociationacp, name: American Clean Power Association}
-  - {slug: evergreenaction, name: Evergreen Action}
+  - {slug: carbonchain, name: CarbonChain, mission: true}
+  - {slug: winrock, name: Winrock International, mission: true}
+  - {slug: americancleanpowerassociationacp, name: American Clean Power Association, mission: true}
+  - {slug: evergreenaction, name: Evergreen Action, mission: true}
   - {slug: apexcompanies, name: Apex Companies}
   - {slug: apexcompaniescsw, name: Apex Companies - CSW}
   - {slug: accenturefederalservices, name: Accenture Federal Services}
   - {slug: thebrattlegroup, name: The Brattle Group}
-  - {slug: solsystems, name: Sol Systems}
-  - {slug: climateimperative, name: Climate Imperative Foundation}
-  - {slug: bezosearthfund, name: Bezos Earth Fund}
+  - {slug: solsystems, name: Sol Systems, mission: true}
+  - {slug: climateimperative, name: Climate Imperative Foundation, mission: true}
+  - {slug: bezosearthfund, name: Bezos Earth Fund, mission: true}
   - {slug: phxproduction, name: The Honest Company}
   - {slug: sweetgreen, name: sweetgreen}
   - {slug: everlane, name: Everlane}
@@ -30,21 +32,21 @@ greenhouse:
   - {slug: cloudflare, name: Cloudflare}
   - {slug: datadog, name: Datadog}
 lever:
-  - {slug: arcadia, name: Arcadia}
-  - {slug: sierraclub, name: Sierra Club}
+  - {slug: arcadia, name: Arcadia, mission: true}
+  - {slug: sierraclub, name: Sierra Club, mission: true}
   - {slug: erg, name: Eastern Research Group}
-  - {slug: hasi, name: Hannon Armstrong}
-  - {slug: cascade-climate, name: Cascade Climate}
-  - {slug: pacific-environment, name: Pacific Environment}
+  - {slug: hasi, name: Hannon Armstrong, mission: true}
+  - {slug: cascade-climate, name: Cascade Climate, mission: true}
+  - {slug: pacific-environment, name: Pacific Environment, mission: true}
 
 ashby:
-  - {slug: watershed, name: Watershed}
-  - {slug: sweep, name: Sweep}
-  - {slug: isometric, name: Isometric}
-  - {slug: sylvera, name: Sylvera}
-  - {slug: aurorasolar, name: Aurora Solar}
-  - {slug: generate, name: Generate Capital}
-  - {slug: dandelion, name: Dandelion Energy}
+  - {slug: watershed, name: Watershed, mission: true}
+  - {slug: sweep, name: Sweep, mission: true}
+  - {slug: isometric, name: Isometric, mission: true}
+  - {slug: sylvera, name: Sylvera, mission: true}
+  - {slug: aurorasolar, name: Aurora Solar, mission: true}
+  - {slug: generate, name: Generate Capital, mission: true}
+  - {slug: dandelion, name: Dandelion Energy, mission: true}
   - {slug: impossible-foods, name: Impossible Foods}
   - {slug: coefficientgiving, name: Open Philanthropy (Coefficient Giving)}
 # Employers with no job-board feed, read from their public sitemap + schema.org JobPosting data
@@ -54,9 +56,9 @@ ashby:
 #   Radancy / TalentBrew: '/job/'      Teamtailor: '/jobs/\d+'
 sitemap:
   - {name: ICF, sitemap: "https://careers.icf.com/us/en/sitemap.xml", job_url: '/job/'}
-  - {name: The Nature Conservancy, sitemap: "https://careers.tnc.org/us/en/sitemap.xml", job_url: '/job/'}
+  - {name: The Nature Conservancy, sitemap: "https://careers.tnc.org/us/en/sitemap.xml", job_url: '/job/', mission: true}
   - {name: Dewberry, sitemap: "https://careers-dewberry.icims.com/sitemap.xml", job_url: '/jobs/\d+/'}
-  - {name: Natural Resources Defense Council, sitemap: "https://careers-nrdc.icims.com/sitemap.xml", job_url: '/jobs/\d+/'}
+  - {name: Natural Resources Defense Council, sitemap: "https://careers-nrdc.icims.com/sitemap.xml", job_url: '/jobs/\d+/', mission: true}
   - {name: Cadmus Group, sitemap: "https://careers-cadmusgroup.icims.com/sitemap.xml", job_url: '/jobs/\d+/'}
   - {name: Unilever, sitemap: "https://careers.unilever.com/sitemap.xml", job_url: '/job/'}
   - {name: "Procter & Gamble", sitemap: "https://www.pgcareers.com/us/en/sitemap.xml", job_url: '/job/'}
@@ -71,5 +73,5 @@ sitemap:
   - {name: "Moody's", sitemap: "https://careers.moodys.com/sitemap.xml", job_url: '/job/'}
   - {name: Mastercard, sitemap: "https://careers.mastercard.com/us/en/sitemap.xml", job_url: '/job/'}
   - {name: Greystar, sitemap: "https://jobs.greystar.com/sitemap.xml", job_url: '/job/'}
-  - {name: Normative (Greenly), sitemap: "https://careers.greenly.earth/sitemap.xml", job_url: '/jobs/\d+'}
+  - {name: Normative (Greenly), sitemap: "https://careers.greenly.earth/sitemap.xml", job_url: '/jobs/\d+', mission: true}
   - {name: "L'Oreal", sitemap: "https://careers.loreal.com/sitemap.xml", job_url: '/job/'}

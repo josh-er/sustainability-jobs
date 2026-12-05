@@ -133,6 +133,11 @@ def main():
         print(f"sitemap: {len(sm_jobs)} usable postings")
         raw += sm_jobs
 
+    mission = {r["name"] for rows in (yaml.safe_load((ROOT / "companies.yml").read_text()) or {}).values()
+               for r in rows or [] if isinstance(r, dict) and r.get("mission")}
+    for j in raw:
+        j["mission"] = j.get("company") in mission
+
     today = date.today()
     cutoff = age_cutoff(today)
     prev = previous_added()
