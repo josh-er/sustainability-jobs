@@ -97,7 +97,9 @@ level_keep:
   - specialist
   - assistant
   - fellow
+  - fellowship
   - intern
+  - internship
 
 # Project / program roles: shown ONLY if the title also has a strong sustainability term
 # (e.g. "Sustainability Program Manager" yes, "Program Manager, IT Infrastructure" no).
@@ -198,4 +200,6 @@ mission_level_words:
   - analyst
   - specialist
   - fellow
+  - fellowship
   - intern
+  - internship

@@ -92,6 +92,12 @@ MISSION = [("mission rule is off by default", kw["mission_no_title_term"] is Fal
            ("on: no level word hidden", not score.evaluate(MJ("Office Manager"), kw_on)[0]),
            ("on: engineer still hidden", not score.evaluate(MJ("Associate Engineer"), kw_on)[0]),
            ("on: location still applies", not score.evaluate(MJ("Program Associate", "Denver, CO"), kw_on)[0]),
+           ("on: intern", score.evaluate(MJ("Summer Intern"), kw_on)[0]),
+           ("on: internship", score.evaluate(MJ("Policy Internship"), kw_on)[0]),
+           ("on: interns", score.evaluate(MJ("Communications Interns"), kw_on)[0]),
+           ("on: fellow", score.evaluate(MJ("Tribal Engagement Fellow"), kw_on)[0]),
+           ("on: fellowship", score.evaluate(MJ("Climate Policy Fellowship"), kw_on)[0]),
+           ("on: internal is not intern", not score.evaluate(MJ("Internal Communications Manager"), kw_on)[0]),
            ("on: program analyst rule kept", not score.evaluate(MJ("Program Analyst"), kw_on)[0])]
 for name, ok in MISSION:
     if not ok:
