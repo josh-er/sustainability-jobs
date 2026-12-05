@@ -97,9 +97,7 @@ level_keep:
   - specialist
   - assistant
   - fellow
-  - fellowship
   - intern
-  - internship
 
 # Project / program roles: shown ONLY if the title also has a strong sustainability term
 # (e.g. "Sustainability Program Manager" yes, "Program Manager, IT Infrastructure" no).
@@ -128,6 +126,7 @@ exclude_title:
   - engineer          # any form: engineer, engineers, engineering (her rule)
   - engineering
   - attorney          # her rule
+  - counsel           # her rule (e.g. 'Associate General Counsel')
   - coach             # her rule (e.g. 'Climate Tech & Sustainability Coach')
   # automotive / vehicle inspection roles (her rule). Title only, so 'emissions' still counts
   # as a strong term everywhere else.

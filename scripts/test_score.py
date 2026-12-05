@@ -64,6 +64,8 @@ CASES = [
     ("B program analyst needs term", J("Program Analyst"), False),
     ("B climate program analyst", J("Climate Program Analyst"), True),
     ("B no ranking boost", J("Sustainability Program Manager"), True),
+    ("counsel hidden", J("Associate General Counsel, Sustainability"), False),
+    ("counsel hidden, climate", J("Climate Counsel"), False),
 ]
 
 bad = 0
