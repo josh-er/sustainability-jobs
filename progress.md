@@ -6,9 +6,9 @@ Pages. Owner: Josh (josh-er). Public repo: https://github.com/josh-er/sustainabi
 How things work and how to operate them: `README.md`. All tuning: `keywords.yml`. Boards: `companies.yml`
 (hand-added) and `boards.json` (weekly discovery, do not edit).
 
-## 1. Current state (as of 2026-11-29)
+## 1. Current state (as of 2026-12-05)
 - Live site: https://josh-er.github.io/sustainability-jobs/ (more places to look: .../places.html, 206 employers in 5 collapsible groups, incl. 123 Corporations).
-- Jobs shown: **18** (run 46816826736, hand-started 2026-12-02, success, 38 minutes: L'Oreal's first crawl fetched 1,493 pages, later runs use the cache). Source mix: Greenhouse 7, Lever 4, Ashby 3, USAJobs 3, sitemap 1 (ICF).
+- Jobs shown: **18** at the 2026-12-02 run (the live site showed 17 on 2026-12-05) (run 46816826736, hand-started 2026-12-02, success, 38 minutes: L'Oreal's first crawl fetched 1,493 pages, later runs use the cache). Source mix: Greenhouse 7, Lever 4, Ashby 3, USAJobs 3, sitemap 1 (ICF).
   Versus the previous live list (25): 2 new (Department of Energy Environmental Protection Specialist, Washington DC; Jobgether Sr. Manager, Enterprise Strategy - Sustainability Planning), 9 gone (6 by the new coach/zone rules, the rest expired or aged out). The 15 corporate sitemap sources plus 11 new boards kept 0 jobs.
 - Pulled by that run: Greenhouse 1,350, Lever 3,841, Ashby 283, USAJobs 44 (pass A 29, pass B 15), sitemap 970
   (ICF 344, TNC 73, Dewberry 519, NRDC 22, Cadmus 19). 40 feed boards, 0 errored.
@@ -17,6 +17,20 @@ How things work and how to operate them: `README.md`. All tuning: `keywords.yml`
 - **"Ready-made searches" on the places page (2026-12-02):** links for LinkedIn, Indeed, Idealist, Climatebase, USAJobs (sustainability analyst and
   ESG analyst; Washington DC and remote). **Tested by the user and all working, including the location and remote filters** (reported 2026-12-05).
   The "untested" labels are removed from the page.
+- **Mission-employer rule, built and OFF (2026-12-05, local, NOT pushed; commits bd31a55, 306c094, 4afcf51):** 25 employers in `companies.yml` are tagged
+  `mission: true` (22 feed boards: Greenpeace USA, Sunnova, EnergyHub, CarbonChain, Winrock, American Clean Power, Evergreen Action, Sol Systems, Climate
+  Imperative, Bezos Earth Fund, Arcadia, Sierra Club, Hannon Armstrong, Cascade Climate, Pacific Environment, Watershed, Sweep, Isometric, Sylvera, Aurora Solar,
+  Generate Capital, Dandelion; 3 sitemap: TNC, NRDC, Normative). Boards found by weekly discovery (`boards.json`) are not tagged. Setting
+  `mission_no_title_term: false` in `keywords.yml`; when true, a tagged employer's job needs no title or description term if the title has a word from
+  `mission_level_words` (coordinator, assistant, associate, analyst, specialist, fellow, fellowship, intern, internship). Location, experience, age, license and
+  exclusion rules, the project/program title rule and the supply-chain rule still apply. `run.py` sets `job["mission"]`; `score.py` reads it.
+  Dry run: `python scripts/dry_run_mission.py` (tagged employers only, cached feeds, writes nothing). Latest result: 257 jobs pulled, **would add 11**
+  (NRDC Executive Assistant, Portfolio Management Coordinator, Tribal Engagement Fellow; TNC Gift Planning Development Coordinator, Executive Assistant;
+  Sol Systems Real Estate Specialist, Senior Associate FP&A; Bezos Earth Fund Program Associate; Sierra Club Outdoors for All Intern; Arcadia two analyst roles).
+  Weak spots: Executive Assistant roles pass on "assistant". Not enabled; the user decides.
+- **"counsel" is now an excluded title word** (2026-12-05; was passing, e.g. NRDC Associate General Counsel). Tests: `test_score.py` 67.
+- **Location audit (2026-12-05): no bug.** The NRDC Associate General Counsel job listed Washington, DC among several cities (a zone location among others stays). Live site
+  (17 jobs) and the dry-run list have no job outside DC, Arlington, Alexandria or US-wide remote.
 - Workflow timeout raised to 60 minutes (L'Oreal's first crawl is about 1,494 requests at 1 per second, about 25 minutes on its own).
 - **Corporations census, local and NOT pushed (2026-12-02):** 148 employers (Appendix C). Added to feeds: Greenhouse 9, Ashby 2, Lever 0.
   Added to the sitemap source: 14 (Unilever, P&G us/en, Conagra, Oatly, Mars us/en, KDP, PVH us/en, BlackRock, State Street, Freddie Mac, Moody's,
@@ -30,7 +44,7 @@ How things work and how to operate them: `README.md`. All tuning: `keywords.yml`
 - Secrets `USAJOBS_EMAIL` and `USAJOBS_API_KEY` are set in the repo. Pushes are scanned for secrets: do not commit raw
   third-party pages without checking (two ICF fixtures held a public Mapbox token; it is redacted).
 - Local runs: `pip install -r requirements.txt`; `python scripts/run.py` (skips USAJobs without the env vars);
-  tests: `python scripts/test_score.py` (38, rules + age limit) and `python scripts/test_sitemap.py` (43). Both must pass.
+  tests: `python scripts/test_score.py` (67: rules, age limit, mission rule) and `python scripts/test_sitemap.py` (43). Both must pass.
   macOS python.org builds need `SSL_CERT_FILE=/etc/ssl/cert.pem`.
 
 ## 2. Done
