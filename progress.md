@@ -15,9 +15,8 @@ How things work and how to operate them: `README.md`. All tuning: `keywords.yml`
 - Scheduled runs: the weekly discovery ran on its own schedule on 2026-11-29 (17:10 UTC, about 8.5 hours late) and
   succeeded. The first scheduled *daily* run (10:17 UTC) is still unobserved: it did not fire on 2026-11-29. Check the Actions tab on 2026-11-30.
 - **"Ready-made searches" on the places page (2026-12-02):** links for LinkedIn, Indeed, Idealist, Climatebase, USAJobs (sustainability analyst and
-  ESG analyst; Washington DC and remote). Never fetched LinkedIn or Indeed. Tested with one request each: Idealist (search words show in the page; location and
-  remote filters untested), USAJobs (page opens, filters not checkable, JS page). Climatebase's robots.txt returned a Cloudflare challenge (403), so untested.
-  All remote variants and all location filters are untested; the page says so per site.
+  ESG analyst; Washington DC and remote). **Tested by the user and all working, including the location and remote filters** (reported 2026-12-05).
+  The "untested" labels are removed from the page.
 - Workflow timeout raised to 60 minutes (L'Oreal's first crawl is about 1,494 requests at 1 per second, about 25 minutes on its own).
 - **Corporations census, local and NOT pushed (2026-12-02):** 148 employers (Appendix C). Added to feeds: Greenhouse 9, Ashby 2, Lever 0.
   Added to the sitemap source: 14 (Unilever, P&G us/en, Conagra, Oatly, Mars us/en, KDP, PVH us/en, BlackRock, State Street, Freddie Mac, Moody's,
