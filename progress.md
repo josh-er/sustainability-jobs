@@ -6,7 +6,19 @@ Pages. Owner: Josh (josh-er). Public repo: https://github.com/josh-er/sustainabi
 How things work and how to operate them: `README.md`. All tuning: `keywords.yml`. Boards: `companies.yml`
 (hand-added) and `boards.json` (weekly discovery, do not edit).
 
-## 1. Current state (as of 2026-12-05)
+## 0. Her preferences and the 2026-12-06 decision (read before changing rules)
+- She wants **salaried roles, not hourly**, and ideally **permanent**. **Temporary roles stay visible** (no rule hides them).
+- She prefers **broad roles over a single narrow focus**.
+- Decision 2026-12-06, in this order, each committed: (1) titles with **senior** or **sr** (whole words) are dropped for all sources; titles with
+  "technical lead" or "product manager" are exempt (`senior_keep_titles`); (2) titles with **intern, interns, internship** are hidden for all sources, and
+  both words are removed from `mission_level_words` (fellow and fellowship stay); (3) **hourly pay is hidden** (pay field ending in /hr built from
+  JSON-LD unitText HOUR, USAJobs RateIntervalCode PH, Lever/Ashby interval, Greenhouse amounts under $1,000; plus "$N per hour", "/hr", "hourly" in the
+  description text for Greenhouse, Lever and Ashby only; jobs with no pay data stay); (5) **`mission_no_title_term` is ON**. No other exclusions added.
+- Her ratings of the 11 dry-run jobs (2026-12-05 list): **not recorded; the ratings were not included in the request that asked for this entry.** Add them here when given.
+  What the new rules do to that list: Sierra Club Outdoors for All Intern (intern, $18-$20/hr), Arcadia Senior / Lead Analyst and Senior Analyst / Manager (senior),
+  Sol Systems Senior Associate FP&A (senior) are removed.
+
+## 1. Current state (as of 2026-12-05; the rule changes in section 0 are newer)
 - Live site: https://josh-er.github.io/sustainability-jobs/ (more places to look: .../places.html, 206 employers in 5 collapsible groups, incl. 123 Corporations).
 - Jobs shown: **18** at the 2026-12-02 run (the live site showed 17 on 2026-12-05) (run 46816826736, hand-started 2026-12-02, success, 38 minutes: L'Oreal's first crawl fetched 1,493 pages, later runs use the cache). Source mix: Greenhouse 7, Lever 4, Ashby 3, USAJobs 3, sitemap 1 (ICF).
   Versus the previous live list (25): 2 new (Department of Energy Environmental Protection Specialist, Washington DC; Jobgether Sr. Manager, Enterprise Strategy - Sustainability Planning), 9 gone (6 by the new coach/zone rules, the rest expired or aged out). The 15 corporate sitemap sources plus 11 new boards kept 0 jobs.
@@ -17,7 +29,7 @@ How things work and how to operate them: `README.md`. All tuning: `keywords.yml`
 - **"Ready-made searches" on the places page (2026-12-02):** links for LinkedIn, Indeed, Idealist, Climatebase, USAJobs (sustainability analyst and
   ESG analyst; Washington DC and remote). **Tested by the user and all working, including the location and remote filters** (reported 2026-12-05).
   The "untested" labels are removed from the page.
-- **Mission-employer rule, built and OFF (2026-12-05, local, NOT pushed; commits bd31a55, 306c094, 4afcf51):** 25 employers in `companies.yml` are tagged
+- **Mission-employer rule, built 2026-12-05, turned ON 2026-12-06 (see section 0; this paragraph describes it as built; commits bd31a55, 306c094, 4afcf51):** 25 employers in `companies.yml` are tagged
   `mission: true` (22 feed boards: Greenpeace USA, Sunnova, EnergyHub, CarbonChain, Winrock, American Clean Power, Evergreen Action, Sol Systems, Climate
   Imperative, Bezos Earth Fund, Arcadia, Sierra Club, Hannon Armstrong, Cascade Climate, Pacific Environment, Watershed, Sweep, Isometric, Sylvera, Aurora Solar,
   Generate Capital, Dandelion; 3 sitemap: TNC, NRDC, Normative). Boards found by weekly discovery (`boards.json`) are not tagged. Setting
@@ -27,8 +39,8 @@ How things work and how to operate them: `README.md`. All tuning: `keywords.yml`
   Dry run: `python scripts/dry_run_mission.py` (tagged employers only, cached feeds, writes nothing). Latest result: 257 jobs pulled, **would add 11**
   (NRDC Executive Assistant, Portfolio Management Coordinator, Tribal Engagement Fellow; TNC Gift Planning Development Coordinator, Executive Assistant;
   Sol Systems Real Estate Specialist, Senior Associate FP&A; Bezos Earth Fund Program Associate; Sierra Club Outdoors for All Intern; Arcadia two analyst roles).
-  Weak spots: Executive Assistant roles pass on "assistant". Not enabled; the user decides.
-- **"counsel" is now an excluded title word** (2026-12-05; was passing, e.g. NRDC Associate General Counsel). Tests: `test_score.py` 67.
+  Weak spots: Executive Assistant roles pass on "assistant". 
+- **"counsel" is now an excluded title word** (2026-12-05; was passing, e.g. NRDC Associate General Counsel). Tests: `test_score.py` 99 after the 2026-12-06 rules.
 - **Location audit (2026-12-05): no bug.** The NRDC Associate General Counsel job listed Washington, DC among several cities (a zone location among others stays). Live site
   (17 jobs) and the dry-run list have no job outside DC, Arlington, Alexandria or US-wide remote.
 - Workflow timeout raised to 60 minutes (L'Oreal's first crawl is about 1,494 requests at 1 per second, about 25 minutes on its own).
@@ -44,7 +56,7 @@ How things work and how to operate them: `README.md`. All tuning: `keywords.yml`
 - Secrets `USAJOBS_EMAIL` and `USAJOBS_API_KEY` are set in the repo. Pushes are scanned for secrets: do not commit raw
   third-party pages without checking (two ICF fixtures held a public Mapbox token; it is redacted).
 - Local runs: `pip install -r requirements.txt`; `python scripts/run.py` (skips USAJobs without the env vars);
-  tests: `python scripts/test_score.py` (67: rules, age limit, mission rule) and `python scripts/test_sitemap.py` (43). Both must pass.
+  tests: `python scripts/test_score.py` (99: rules, senior, intern, hourly, age limit, mission rule) and `python scripts/test_sitemap.py` (43). Both must pass.
   macOS python.org builds need `SSL_CERT_FILE=/etc/ssl/cert.pem`.
 
 ## 2. Done
