@@ -89,6 +89,14 @@ drop_title:
   - principal
   - chief
   - president
+# Her rule: titles with these words are dropped for all sources, except titles that also contain
+# one of senior_keep_titles (Technical Lead and Product Manager stay allowed).
+drop_title_senior:
+  - senior
+  - sr
+senior_keep_titles:
+  - technical lead
+  - product manager
 # Level words that qualify a description-only match (and add 2 points).
 level_keep:
   - analyst

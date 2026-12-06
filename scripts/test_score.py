@@ -32,6 +32,18 @@ CASES = [
     ("boilerplate-only match", J("Project Analyst", desc="About Us\nWe care about sustainability, ESG, carbon footprint and climate change.\nDuties: spreadsheets."), False),
     ("license required", J("Sustainability Consultant", desc="Active PE license required."), False),
     ("intern remote", J("Sustainability Intern", "Remote", remote=True), True),
+    # her rule: senior / sr dropped (Technical Lead and Product Manager stay allowed)
+    ("senior dropped", J("Senior Sustainability Analyst"), False),
+    ("sr dropped", J("Sr Sustainability Analyst"), False),
+    ("sr. dropped", J("Sustainability Analyst, Sr."), False),
+    ("sr dropped, case", J("SR. ESG Associate"), False),
+    ("senior dropped, remote", J("Senior ESG Associate", "Remote - US", remote=True), False),
+    ("senior is a whole word", J("Seniority Sustainability Analyst"), True),
+    ("sr is a whole word", J("Sustainability Analyst, Srinagar Program"), True),
+    ("technical lead kept", J("Technical Lead, Sustainability Services"), True),
+    ("senior technical lead kept", J("Senior Technical Lead, Sustainability"), True),
+    ("product manager kept", J("Product Manager, Utilities - Sustainability"), True),
+    ("senior product manager kept", J("Senior Product Manager, Sustainability"), True),
     # Change A: her rules
     ("A1 Maryland-only hidden", J("Environmental Specialist", "College Park, MD"), False),
     ("A1 Maryland + Arlington kept", J("Environmental Specialist", "Arlington, VA; Rockville, MD"), True),

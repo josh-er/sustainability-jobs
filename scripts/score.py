@@ -33,6 +33,8 @@ def load_keywords(path=ROOT / "keywords.yml"):
     kw["_sc_title"] = _terms(kw["supply_chain_title"])
     kw["_sc_phr"] = _terms(kw["supply_chain_phrases"])
     kw["_drop"] = _any(kw["drop_title"])
+    kw["_drop_senior"] = _any(kw["drop_title_senior"])
+    kw["_senior_keep"] = _any(kw["senior_keep_titles"])
     kw["_level"] = _any(kw["level_keep"])
     kw["_mgmt"] = _any(kw["management_titles"])
     kw["_ex_title"] = _any(kw["exclude_title"])
@@ -155,6 +157,8 @@ def evaluate(job, kw):
     if kw["_ex_title"].search(title):
         return False, {"reason": "excluded title"}
     if kw["_drop"].search(title):
+        return False, {"reason": "level"}
+    if kw["_drop_senior"].search(title) and not kw["_senior_keep"].search(title):
         return False, {"reason": "level"}
     where = place(job, kw)
     if not where:
