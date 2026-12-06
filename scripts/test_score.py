@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import score  # noqa: E402
+import score, sitemap_jobs  # noqa: E402
 
 kw = score.load_keywords()
 
@@ -96,6 +96,29 @@ b = score.evaluate(J("Sustainability Specialist"), kw)[1]["score"]
 if a > b:
     bad += 1
     print(f"FAIL B boost: program manager {a} > specialist {b}")
+# hourly pay is hidden; no pay data stays; salaried stays
+import fetch  # noqa: E402
+P = lambda title="Sustainability Analyst", **kw_: {**J(title, desc=kw_.pop("desc", "")), **kw_}
+HOURLY = [("pay field /hr hidden", not score.evaluate(P(pay="$18–$20/hr", ats="lever"), kw)[0]),
+          ("no pay data stays", score.evaluate(P(pay=None, ats="lever"), kw)[0]),
+          ("salary stays", score.evaluate(P(pay="$90k–$110k/yr", ats="ashby"), kw)[0]),
+          ("JSON-LD HOUR hidden", not score.evaluate(P(pay=sitemap_jobs.pay_string({"baseSalary": {"currency": "USD", "value": {"minValue": 25, "maxValue": 30, "unitText": "HOUR"}}}), ats="sitemap"), kw)[0]),
+          ("JSON-LD YEAR stays", score.evaluate(P(pay=sitemap_jobs.pay_string({"baseSalary": {"currency": "USD", "value": {"minValue": 80000, "maxValue": 95000, "unitText": "YEAR"}}}), ats="sitemap"), kw)[0]),
+          ("USAJobs PH hidden", not score.evaluate(P(pay=fetch._usajob({"PositionRemuneration": [{"MinimumRange": "22.5", "MaximumRange": "30", "RateIntervalCode": "PH"}], "PositionTitle": "x"})["pay"], ats="usajobs"), kw)[0]),
+          ("USAJobs PA stays", score.evaluate(P(pay=fetch._usajob({"PositionRemuneration": [{"MinimumRange": "70000", "MaximumRange": "95000", "RateIntervalCode": "PA"}], "PositionTitle": "x"})["pay"], ats="usajobs"), kw)[0]),
+          ("Lever interval hour hidden", not score.evaluate(P(pay=fetch.money(20, 25, "hour"), ats="lever"), kw)[0]),
+          ("Ashby HOUR hidden", not score.evaluate(P(pay=fetch.money(20, 25, "hour"), ats="ashby"), kw)[0]),
+          ("Greenhouse $22 hidden", not score.evaluate(P(pay=fetch.money(22, 22), ats="greenhouse"), kw)[0]),
+          ("Greenhouse text per hour hidden", not score.evaluate(P(ats="greenhouse", desc="The pay is $22 per hour."), kw)[0]),
+          ("Lever text /hr hidden", not score.evaluate(P(ats="lever", desc="Pay: $18-$20/hr, 15 hours a week."), kw)[0]),
+          ("Ashby text hourly range hidden", not score.evaluate(P(ats="ashby", desc="Range $25 to $30 hourly."), kw)[0]),
+          ("text says hours per week stays", score.evaluate(P(ats="lever", desc="15 hours per week, $60,000 a year."), kw)[0]),
+          ("text hourly outside feeds ignored", score.evaluate(P(ats="sitemap", pay=None, desc="$22 per hour"), kw)[0]),
+          ("temporary stays", score.evaluate(P(t="Temporary", pay="$90k/yr", ats="lever"), kw)[0])]
+for name, ok in HOURLY:
+    if not ok:
+        bad += 1
+        print(f"FAIL {name}")
 # age limit: 180 days (see run.py)
 # mission_no_title_term: off by default; on only for jobs at a mission employer with a level word
 MJ = lambda title, loc="Washington, DC": {**J(title, loc), "mission": True}
@@ -132,6 +155,6 @@ for name, ok in AGE:
     if not ok:
         bad += 1
         print(f"FAIL {name}")
-total = len(CASES) + 1 + len(AGE) + len(MISSION)
+total = len(CASES) + 1 + len(AGE) + len(MISSION) + len(HOURLY)
 print(f"{total - bad}/{total} passed")
 sys.exit(1 if bad else 0)

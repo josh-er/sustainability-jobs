@@ -105,6 +105,22 @@ def max_years(text):
     return best
 
 
+# Hourly pay. The pay field is built by fetch.money() from the source data (JSON-LD unitText HOUR,
+# USAJobs RateIntervalCode PH, Lever/Ashby interval, Greenhouse amounts under $1,000) and ends in '/hr'.
+# For Greenhouse, Lever and Ashby the description text counts too ('$18 per hour', '$20/hr', '$25-$30 hourly').
+HOURLY_TEXT = re.compile(
+    r"\$\s?\d[\d,]*(?:\.\d+)?\s*(?:(?:-|–|—|to|and)\s*\$?\s?\d[\d,]*(?:\.\d+)?\s*)?"
+    r"(?:per\s+hour|an\s+hour|/\s*hours?\b|/\s*hr\b|hourly\b)", re.I)
+FEED_SOURCES = {"greenhouse", "lever", "ashby"}
+
+
+def is_hourly(job):
+    pay = job.get("pay") or ""
+    if pay.endswith("/hr"):
+        return True
+    return job.get("ats") in FEED_SOURCES and bool(HOURLY_TEXT.search(job.get("desc") or ""))
+
+
 def needs_license(text, pat):
     for m in pat.finditer(text):
         window = text[max(0, m.start() - 80): m.end() + 80].lower()
@@ -160,6 +176,8 @@ def evaluate(job, kw):
         return False, {"reason": "level"}
     if kw["_drop_senior"].search(title) and not kw["_senior_keep"].search(title):
         return False, {"reason": "level"}
+    if is_hourly(job):
+        return False, {"reason": "hourly pay"}
     where = place(job, kw)
     if not where:
         return False, {"reason": "location"}
