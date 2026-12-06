@@ -198,11 +198,11 @@ zone:
   - 'arlington,? (va|virginia)'
   - 'alexandria,? (va|virginia)'
 
-# Optional rule, OFF by default. When true, a job at an employer tagged `mission: true` in companies.yml
+# Optional rule, ON since 2026-12-06 (her decision). When true, a job at an employer tagged `mission: true` in companies.yml
 # needs no sustainability term in the title or description if the title has one of mission_level_words.
 # Location, experience, age, license and exclusion rules (engineer, attorney, vehicle...) still apply, and
 # project/program-manager titles and supply-chain titles keep their own rules.
-mission_no_title_term: false
+mission_no_title_term: true
 mission_level_words:
   - coordinator
   - assistant

@@ -122,10 +122,11 @@ for name, ok in HOURLY:
 # age limit: 180 days (see run.py)
 # mission_no_title_term: off by default; on only for jobs at a mission employer with a level word
 MJ = lambda title, loc="Washington, DC": {**J(title, loc), "mission": True}
+kw_off = score.load_keywords()
+kw_off["mission_no_title_term"] = False
 kw_on = score.load_keywords()
-kw_on["mission_no_title_term"] = True
-MISSION = [("mission rule is off by default", kw["mission_no_title_term"] is False),
-           ("off: mission job without term hidden", not score.evaluate(MJ("Executive Assistant"), kw)[0]),
+MISSION = [("mission rule is on in keywords.yml (2026-12-06 decision)", kw["mission_no_title_term"] is True),
+           ("off: mission job without term hidden", not score.evaluate(MJ("Executive Assistant"), kw_off)[0]),
            ("on: mission job shown", score.evaluate(MJ("Executive Assistant"), kw_on)[0]),
            ("on: non-mission job hidden", not score.evaluate(J("Executive Assistant"), kw_on)[0]),
            ("on: no level word hidden", not score.evaluate(MJ("Office Manager"), kw_on)[0]),
