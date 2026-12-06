@@ -137,6 +137,8 @@ exclude_title:
   - engineering
   - attorney          # her rule
   - counsel           # her rule (e.g. 'Associate General Counsel')
+  - intern            # her rule: no interns (also matches interns, internship; not 'internal')
+  - internship
   - coach             # her rule (e.g. 'Climate Tech & Sustainability Coach')
   # automotive / vehicle inspection roles (her rule). Title only, so 'emissions' still counts
   # as a strong term everywhere else.
@@ -209,5 +211,3 @@ mission_level_words:
   - specialist
   - fellow
   - fellowship
-  - intern
-  - internship
