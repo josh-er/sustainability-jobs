@@ -9,14 +9,18 @@ How things work and how to operate them: `README.md`. All tuning: `keywords.yml`
 ## 0. Her preferences and the 2026-12-06 decision (read before changing rules)
 - She wants **salaried roles, not hourly**, and ideally **permanent**. **Temporary roles stay visible** (no rule hides them).
 - She prefers **broad roles over a single narrow focus**.
-- Decision 2026-12-06, in this order, each committed: (1) titles with **senior** or **sr** (whole words) are dropped for all sources; titles with
-  "technical lead" or "product manager" are exempt (`senior_keep_titles`); (2) titles with **intern, interns, internship** are hidden for all sources, and
+- Decision 2026-12-06, in this order, each committed: (1) titles with **senior** or **sr** (whole words) are dropped for all sources; no exemptions (changed
+  2026-12-06: "Senior Product Manager" and "Senior Technical Lead" are hidden too; "Product Manager, Utilities - Sustainability" still shows); (2) titles with **intern, interns, internship** are hidden for all sources, and
   both words are removed from `mission_level_words` (fellow and fellowship stay); (3) **hourly pay is hidden** (pay field ending in /hr built from
   JSON-LD unitText HOUR, USAJobs RateIntervalCode PH, Lever/Ashby interval, Greenhouse amounts under $1,000; plus "$N per hour", "/hr", "hourly" in the
   description text for Greenhouse, Lever and Ashby only; jobs with no pay data stay); (5) **`mission_no_title_term` is ON**. No other exclusions added.
-- Her ratings of the 11 dry-run jobs (2026-12-05 list): **not recorded; the ratings were not included in the request that asked for this entry.** Add them here when given.
-  What the new rules do to that list: Sierra Club Outdoors for All Intern (intern, $18-$20/hr), Arcadia Senior / Lead Analyst and Senior Analyst / Manager (senior),
-  Sol Systems Senior Associate FP&A (senior) are removed.
+- Her ratings of the 11 dry-run jobs (2026-12-05 list):
+  - **Yes:** NRDC Executive Assistant; TNC Executive Assistant, Finance and Operations; NRDC Portfolio Management Coordinator; Sol Systems Real Estate Specialist.
+  - **Already applied:** TNC Gift Planning Development Coordinator.
+  - **Yes to the job type, no to the company:** Bezos Earth Fund Program Associate, AI Team.
+  - **No:** Sierra Club Outdoors for All Intern (hourly, not permanent); NRDC Tribal Engagement Fellow (too narrow a focus).
+  - **Not qualified:** Sol Systems Senior Associate FP&A; Arcadia Senior / Lead Analyst, Customer Insights; Arcadia Senior Analyst / Manager, APM Modeling.
+  - Reading: admin, coordinator and specialist roles at mission employers are wanted; mission employers' roles are worth showing, but narrow-focus fellowships are not.
 
 ## 1. Current state (as of 2026-12-05; the rule changes in section 0 are newer)
 - Live site: https://josh-er.github.io/sustainability-jobs/ (more places to look: .../places.html, 206 employers in 5 collapsible groups, incl. 123 Corporations).
@@ -40,7 +44,7 @@ How things work and how to operate them: `README.md`. All tuning: `keywords.yml`
   (NRDC Executive Assistant, Portfolio Management Coordinator, Tribal Engagement Fellow; TNC Gift Planning Development Coordinator, Executive Assistant;
   Sol Systems Real Estate Specialist, Senior Associate FP&A; Bezos Earth Fund Program Associate; Sierra Club Outdoors for All Intern; Arcadia two analyst roles).
   Weak spots: Executive Assistant roles pass on "assistant". 
-- **"counsel" is now an excluded title word** (2026-12-05; was passing, e.g. NRDC Associate General Counsel). Tests: `test_score.py` 99 after the 2026-12-06 rules.
+- **"counsel" is now an excluded title word** (2026-12-05; was passing, e.g. NRDC Associate General Counsel). Tests: `test_score.py` 101 after the 2026-12-06 rules.
 - **Location audit (2026-12-05): no bug.** The NRDC Associate General Counsel job listed Washington, DC among several cities (a zone location among others stays). Live site
   (17 jobs) and the dry-run list have no job outside DC, Arlington, Alexandria or US-wide remote.
 - Workflow timeout raised to 60 minutes (L'Oreal's first crawl is about 1,494 requests at 1 per second, about 25 minutes on its own).
@@ -56,7 +60,7 @@ How things work and how to operate them: `README.md`. All tuning: `keywords.yml`
 - Secrets `USAJOBS_EMAIL` and `USAJOBS_API_KEY` are set in the repo. Pushes are scanned for secrets: do not commit raw
   third-party pages without checking (two ICF fixtures held a public Mapbox token; it is redacted).
 - Local runs: `pip install -r requirements.txt`; `python scripts/run.py` (skips USAJobs without the env vars);
-  tests: `python scripts/test_score.py` (99: rules, senior, intern, hourly, age limit, mission rule) and `python scripts/test_sitemap.py` (43). Both must pass.
+  tests: `python scripts/test_score.py` (101: rules, senior, intern, hourly, age limit, mission rule) and `python scripts/test_sitemap.py` (43). Both must pass.
   macOS python.org builds need `SSL_CERT_FILE=/etc/ssl/cert.pem`.
 
 ## 2. Done

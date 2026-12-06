@@ -36,7 +36,7 @@ CASES = [
     ("internship hidden", J("Summer Internship, Environmental Policy"), False),
     ("intern with a title term hidden", J("Environmental Intern"), False),
     ("internal is not intern", J("Internal Sustainability Analyst"), True),
-    # her rule: senior / sr dropped (Technical Lead and Product Manager stay allowed)
+    # her rule: senior / sr dropped (no exemptions)
     ("senior dropped", J("Senior Sustainability Analyst"), False),
     ("sr dropped", J("Sr Sustainability Analyst"), False),
     ("sr. dropped", J("Sustainability Analyst, Sr."), False),
@@ -45,9 +45,11 @@ CASES = [
     ("senior is a whole word", J("Seniority Sustainability Analyst"), True),
     ("sr is a whole word", J("Sustainability Analyst, Srinagar Program"), True),
     ("technical lead kept", J("Technical Lead, Sustainability Services"), True),
-    ("senior technical lead kept", J("Senior Technical Lead, Sustainability"), True),
+    ("senior technical lead hidden", J("Senior Technical Lead, Sustainability"), False),
     ("product manager kept", J("Product Manager, Utilities - Sustainability"), True),
-    ("senior product manager kept", J("Senior Product Manager, Sustainability"), True),
+    ("senior product manager hidden", J("Senior Product Manager, Sustainability"), False),
+    ("Senior Product Manager hidden", J("Senior Product Manager"), False),
+    ("sr product manager hidden", J("Sr. Product Manager, Utilities - Sustainability"), False),
     # Change A: her rules
     ("A1 Maryland-only hidden", J("Environmental Specialist", "College Park, MD"), False),
     ("A1 Maryland + Arlington kept", J("Environmental Specialist", "Arlington, VA; Rockville, MD"), True),
