@@ -1,14 +1,12 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-20",
  "greenhouse": [
   "axiomtalentplatform",
   "greenplaces",
   "hanwhaenergyusa",
   "hillel",
-  "loenbro",
   "shinvestmentsllc",
-  "tpgcareers",
-  "winrock"
+  "tpgcareers"
  ],
  "lever": [
   "entrata",
@@ -17,6 +15,7 @@
  ],
  "ashby": [
   "dandelion",
-  "watershed"
+  "watershed",
+  "worldly"
  ]
 }
