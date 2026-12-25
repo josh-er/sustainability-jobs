@@ -52,6 +52,16 @@ def load_sitemap_entries():
     return (yaml.safe_load((ROOT / "companies.yml").read_text()) or {}).get("sitemap") or []
 
 
+def empty_sitemaps(stats, max_share=0.30):
+    """Sitemap sources that listed zero job URLs (e.g. the employer's host is down).
+    -> (names, fatal message or None). One dead host is skipped with a warning so the other
+    sources still publish; more than max_share of the sources dead means our own side is broken, so fail."""
+    names = [st["employer"] for st in stats if st["urls"] == 0]
+    if stats and len(names) / len(stats) > max_share:
+        return names, f"{len(names)} of {len(stats)} sitemap sources listed zero job URLs (>{int(max_share * 100)}%): {', '.join(names)}"
+    return names, None
+
+
 def norm(s):
     return re.sub(r"[^a-z0-9]+", " ", (s or "").lower()).strip()
 
@@ -125,9 +135,13 @@ def main():
         errs = sum(st["errors"] for st in sm_stats)
         if attempted and errs / attempted > 0.30:
             fail(f"sitemap source: {errs} of {attempted} pages errored (>30%)")
+        empty, too_many = empty_sitemaps(sm_stats)
+        if too_many:
+            fail(too_many)
         for st in sm_stats:
             if st["urls"] == 0:
-                fail(f"sitemap source {st['employer']} listed zero job URLs ({'; '.join(st['notes']) or 'empty sitemap'})")
+                print(f"::warning::sitemap source {st['employer']} listed zero job URLs, skipped this run "
+                      f"({'; '.join(st['notes']) or 'empty sitemap'})")
         if not sm_jobs:
             fail("sitemap source returned zero jobs")
         print(f"sitemap: {len(sm_jobs)} usable postings")

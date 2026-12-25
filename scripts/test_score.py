@@ -158,6 +158,19 @@ for name, ok in AGE:
     if not ok:
         bad += 1
         print(f"FAIL {name}")
-total = len(CASES) + 1 + len(AGE) + len(MISSION) + len(HOURLY)
+def _st(name, urls):
+    return {"employer": name, "urls": urls}
+_ok = [_st(f"E{i}", 100) for i in range(19)]
+DEAD = [("no empty sitemaps: nothing skipped, no failure", run.empty_sitemaps(_ok) == ([], None)),
+        ("3 of 22 dead (the Dewberry/NRDC/Cadmus case): skipped, no failure",
+         run.empty_sitemaps(_ok + [_st("D", 0), _st("N", 0), _st("C", 0)]) == (["D", "N", "C"], None)),
+        ("1 of 1 dead: fails", run.empty_sitemaps([_st("D", 0)])[1] is not None),
+        ("8 of 22 dead (>30%): fails and names them", "E-dead" in (run.empty_sitemaps(_ok[:14] + [_st(f"E-dead{i}", 0) for i in range(8)])[1] or "")),
+        ("no sitemap sources: no failure", run.empty_sitemaps([]) == ([], None))]
+for name, ok in DEAD:
+    if not ok:
+        bad += 1
+        print(f"FAIL {name}")
+total = len(CASES) + 1 + len(AGE) + len(MISSION) + len(HOURLY) + len(DEAD)
 print(f"{total - bad}/{total} passed")
 sys.exit(1 if bad else 0)
