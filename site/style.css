@@ -23,6 +23,8 @@ h1, h2, h3, p { margin: 0; }
 .bar-top { display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap; }
 .bar h1 { font-size: 1.3rem; }
 #count { color: var(--muted); font-size: .95rem; }
+#updated { color: var(--muted); font-size: .95rem; }
+#updated:empty { display: none; }
 #count button { margin-left: 8px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 .chip {

@@ -257,6 +257,12 @@
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (data) {
       all = data.jobs;
+      var gen = new Date(data.generated);
+      if (!isNaN(gen)) {
+        var u = document.getElementById("updated");
+        u.textContent = "Updated " + gen.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+        u.title = gen.toLocaleString();
+      }
       statusEl.textContent = "";
       buildChips();
       refresh();
