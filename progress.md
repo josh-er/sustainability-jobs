@@ -196,6 +196,15 @@ Moody's Analyst - Sustainable Finance Assessments, Stockholm; Normative Climate 
   `keywords.yml`. With 19 jobs the sample is everything, so wait for wider coverage.
 
 ## 5. Known issues
+- **2026-12-17 to 2026-12-25: Daily jobs update failed 9 times in a row** (scheduled; last good publish 2026-12-16 20:22 UTC, 25 jobs).
+  Cause: Dewberry, NRDC and Cadmus are iCIMS portals (`careers-<name>.icims.com`). Their hosts first returned HTTP 520, then 504, then stopped
+  resolving in DNS (CNAME chain ends at `dist-sdl-prd.cloud.icims.tools` with no address; same on 8.8.8.8 and 1.1.1.1; the employers' own sites still link to these hosts).
+  `run.py` failed the whole publish on the first sitemap source with zero URLs. Not caused by commits, boards.json, or secrets (the weekly discovery runs of
+  2026-12-14 and 12-20 only changed boards.json; the weekly run of 12-20 succeeded and is a different workflow).
+  Fix (2026-12-25): one empty sitemap source now logs a `::warning::` and is skipped; the run fails only if more than 30% of sitemap sources are empty
+  (`run.empty_sitemaps`, 5 tests in `scripts/test_score.py`). Hand run 51866941295 succeeded: 20 jobs live (was 25; the 2 NRDC jobs and any Cadmus/Dewberry jobs are gone while iCIMS is down).
+  **Still open:** the 3 iCIMS employers return nothing until iCIMS DNS recovers; check the run log for the three warnings and confirm they clear.
+  Idea, not built: keep each failed source's last good jobs and show a stale note (see the 2026-12-25 proposal in the chat; ask Josh).
 - **DC Water's census row is wrong.** The "Oracle Cloud HCM" evidence was a supplier-registration link, not a careers page.
   Its real hiring system is unknown (https://www.dcwater.com/careers).
 - **UVA and Oceana evidence is weak.** University of Virginia was classified Workday from a hostname only (the page was
